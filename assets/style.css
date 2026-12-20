@@ -98,3 +98,11 @@ th{font-size:14px;color:var(--soft)}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;white-space:normal;color:var(--soft)}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+/* 단계 그림·사진 */
+.steps li.has-fig{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.step-fig{margin:0;width:100%;max-width:340px;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#eaf1fa;border:1px solid var(--line)}
+.step-fig img{display:block;width:100%;height:100%;object-fit:contain}
+.step-fig.photo img{object-fit:cover}
+@media (min-width:640px){.steps li.has-fig{grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:center}}
+.step-fig.photo{aspect-ratio:auto;background:none}
+.step-fig.photo img{height:auto}

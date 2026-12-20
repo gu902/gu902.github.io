@@ -4,6 +4,7 @@
 content/items/*.md (물건), content/pages/*.md (소개·방침), data/busan-districts.yml,
 config.yml 을 읽어 dist/ 폴더에 완성된 사이트를 만듭니다.
 필요한 것: Python 3.9 이상, PyYAML (pip install pyyaml)
+          Pillow 가 있으면 media/ 사진을 알맞은 크기로 줄입니다 (없어도 동작).
 사용법: python3 build.py            -> dist/
         python3 build.py 출력폴더
 """
@@ -100,7 +101,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content", "items", "*.md"))):
         raise SystemExit(f"slug는 영어 소문자·숫자·하이픈만: {f} -> {it['slug']}")
     if it.get("category") not in CAT_BY_NAME:
         raise SystemExit(f"없는 분류 '{it.get('category')}': {f}")
-    for k in ("aliases", "methods", "steps", "cautions", "sources"):
+    for k in ("aliases", "methods", "steps", "cautions", "sources", "step_photos"):
         it[k] = [x for x in (it.get(k) or []) if x]
     it["updated"] = str(it.get("updated") or TODAY)
     it["popular"] = int(it.get("popular") or 0)
@@ -173,6 +174,77 @@ def write(path, content):
     open(full, "w", encoding="utf-8").write(content)
 
 
+PHOTO_RE = re.compile(r"/?media/[A-Za-z0-9._/\-]+\.(?:jpe?g|png|webp|gif)", re.I)
+
+
+def step_figure(it, n):
+    """n번째 단계 그림. 순서: 편집 화면의 단계 사진(step_photos) > media/steps/{slug}_{n}.jpg·png > 기본 일러스트."""
+    for p in it["step_photos"]:
+        try:
+            num = int(p.get("step") or 0)
+        except (TypeError, ValueError):
+            continue
+        src = str(p.get("photo") or "").strip()
+        if num != n or not src:
+            continue
+        if ".." in src or not PHOTO_RE.fullmatch(src):
+            print(f"경고: 사진 주소를 건너뜀 ({it['slug']} {n}단계): {src}")
+            continue
+        alt = str(p.get("alt") or "")
+        return (f'<figure class="step-fig photo"><img src="../{e(src.lstrip("/"))}" alt="{e(alt)}" '
+                f'loading="lazy" decoding="async"></figure>')
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        auto = f"media/steps/{it['slug']}_{n}.{ext}"
+        if os.path.exists(os.path.join(ROOT, auto)):
+            return (f'<figure class="step-fig photo"><img src="../{auto}" alt="" '
+                    f'loading="lazy" decoding="async"></figure>')
+    ill = f"assets/steps/{it['slug']}-{n}.svg"
+    if os.path.exists(os.path.join(ROOT, ill)):
+        return (f'<figure class="step-fig ill"><img src="../{ill}" alt="" width="240" height="160" '
+                f'loading="lazy" decoding="async"></figure>')
+    return ""
+
+
+def steps_html(it):
+    out = []
+    for n, s in enumerate(it["steps"], 1):
+        fig = step_figure(it, n)
+        if fig:
+            out.append(f'<li class="has-fig">{fig}<div class="step-t">{inline(s)}</div></li>')
+        else:
+            out.append(f"<li>{inline(s)}</li>")
+    return "".join(out)
+
+
+def copy_media():
+    """media/ (편집 화면에서 올린 사진)을 dist/media 로. 큰 사진은 긴 변 1200px로 줄입니다."""
+    src_root = os.path.join(ROOT, "media")
+    if not os.path.isdir(src_root):
+        return
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        Image = None
+    for dirpath, _, files in os.walk(src_root):
+        for fn in files:
+            src = os.path.join(dirpath, fn)
+            dst = os.path.join(OUT, "media", os.path.relpath(src, src_root))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            ext = fn.lower().rsplit(".", 1)[-1]
+            if Image and ext in ("jpg", "jpeg", "png", "webp"):
+                try:
+                    im = ImageOps.exif_transpose(Image.open(src))
+                    im.thumbnail((1200, 1200))
+                    if ext in ("jpg", "jpeg"):
+                        im.convert("RGB").save(dst, quality=82, optimize=True, progressive=True)
+                    else:
+                        im.save(dst, optimize=True)
+                    continue
+                except Exception as ex:  # 읽을 수 없는 파일은 그대로 복사
+                    print(f"경고: 사진 줄이기 실패, 그대로 복사: {fn} ({ex})")
+            shutil.copy2(src, dst)
+
+
 def badges(methods):
     return "".join(f'<span class="badge {METHOD_CLASS.get(m, "m-gen")}">{e(m)}</span>' for m in methods)
 
@@ -188,6 +260,7 @@ if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT)
 shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
+copy_media()
 
 # ---------- 검색 색인 ----------
 index = [{"t": i["title"], "s": i["slug"], "a": i["aliases"], "c": i["category"],
@@ -201,7 +274,7 @@ sitemap = []
 for it in items:
     pre = "../"
     cat = CAT_BY_NAME[it["category"]]
-    steps = "".join(f"<li>{inline(s)}</li>" for s in it["steps"])
+    steps = steps_html(it)
     cautions = "".join(f"<li>{inline(s)}</li>" for s in it["cautions"])
     srcs = "".join(
         f'<li><a href="{e(s["url"])}" rel="noopener" target="_blank">{e(s["name"])}</a></li>' if s.get("url")
