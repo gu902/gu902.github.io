@@ -1,0 +1,23 @@
+# 부산 16개 구·군 대형폐기물 신고처
+# 출처: 민간 정리 글(foxcg.com, 2026.9.29)을 바탕으로 작성. 구청에서 직접 확인한 것은 아님.
+# 바뀐 것을 알게 되면 how(신고 방법)와 link(주소)만 고치면 됩니다.
+checked: "2026-12-16"
+source_name: "부산·울산·경남 대형폐기물 인터넷 신고 방법 총정리 (2026.9.29)"
+source_url: "https://foxcg.com/busan-ul-san-gyeongnam-waste-report-guide/"
+districts:
+  - {name: 중구, how: "여기로 누리집·앱", link: "https://www.yeogiro24.co.kr/web/index.html"}
+  - {name: 서구, how: "여기로 누리집·앱", link: "https://www.yeogiro24.co.kr/web/index.html"}
+  - {name: 동구, how: "구청 누리집 대형폐기물 메뉴", link: "http://www.bsdonggu.go.kr/"}
+  - {name: 영도구, how: "구청 누리집 대형폐기물 메뉴", link: "https://www.yeongdo.go.kr/main.web"}
+  - {name: 부산진구, how: "구청 누리집 대형폐기물 메뉴", link: "https://www.busanjin.go.kr/index.busanjin"}
+  - {name: 동래구, how: "구청 누리집 대형폐기물 메뉴", link: "https://www.dongnae.go.kr/"}
+  - {name: 남구, how: "구청 누리집 대형폐기물 메뉴", link: "https://www.bsnamgu.go.kr"}
+  - {name: 북구, how: "북구청 배출 안내 시스템", link: "https://www.bsbukgu.go.kr/index.bsbukgu?menuCd=DOM_000000103005001010"}
+  - {name: 해운대구, how: "구청 누리집 대형폐기물 메뉴", link: "https://www.haeundae.go.kr"}
+  - {name: 사하구, how: "구청 누리집 대형폐기물 메뉴", link: "https://www.saha.go.kr/main.do"}
+  - {name: 금정구, how: "구청 누리집 대형폐기물 메뉴", link: "https://www.geumjeong.go.kr/index.geumj"}
+  - {name: 강서구, how: "구청 누리집 대형폐기물 메뉴", link: "https://www.bsgangseo.go.kr"}
+  - {name: 연제구, how: "구청 누리집 대형폐기물 메뉴", link: "https://www.yeonje.go.kr/main.do"}
+  - {name: 수영구, how: "구청 누리집 대형폐기물 메뉴", link: "https://www.suyeong.go.kr"}
+  - {name: 사상구, how: "구청 누리집 대형폐기물 메뉴", link: "https://www.sasang.go.kr/index.sasang"}
+  - {name: 기장군, how: "군청 누리집 대형폐기물 메뉴", link: "https://www.gijang.go.kr/"}
