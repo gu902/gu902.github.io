@@ -1,0 +1,114 @@
+content:
+  - name: items
+    label: 물건
+    type: collection
+    path: content/items
+    filename: "{fields.slug}.md"
+    view:
+      primary: title
+      fields: [title, category, updated]
+      sort: [title, updated]
+    fields:
+      - name: title
+        label: 물건 이름
+        description: 검색에 나올 대표 이름 (예 이불)
+        type: string
+        required: true
+      - name: slug
+        label: 주소용 영어 이름
+        description: 영어 소문자·숫자·하이픈(-)만. 한 번 정하면 바꾸지 마세요. (예 power-bank)
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9-]+$"
+          message: 영어 소문자, 숫자, 하이픈(-)만 쓸 수 있어요
+      - name: category
+        label: 분류
+        type: select
+        required: true
+        options:
+          values: [재활용품, 주방용품, 음식물, 배터리·가스, 약·조명·유해물, 옷·이불·잡화, 가전제품, 가구·대형, 생활잡화]
+      - name: aliases
+        label: 다른 이름 (검색용)
+        description: 사람들이 검색할 만한 다른 말. 하나씩 추가하세요. (예 솜이불, 베개)
+        type: string
+        list: true
+      - name: answer
+        label: 한 줄 답
+        description: 맨 위 노란 상자에 크게 나오는 답. 두 문장 이내.
+        type: text
+        required: true
+      - name: methods
+        label: 버리는 방법 (꼬리표)
+        type: select
+        options:
+          multiple: true
+          values: [종량제봉투, 재활용, 고철, 대형폐기물, 불연성 마대, 전용 수거함, 음식물, 무상 방문수거, 반납]
+      - name: steps
+        label: 이렇게 버리세요 (순서)
+        type: text
+        list: true
+      - name: cautions
+        label: 주의할 점
+        type: text
+        list: true
+      - name: region_note
+        label: 부산에서는
+        description: 부산만의 기준이 있으면 적어요. 없으면 비워 둡니다.
+        type: text
+      - name: fire
+        label: 화재 주의 물건
+        type: boolean
+        default: false
+      - name: popular
+        label: 인기도
+        description: 숫자가 클수록 첫 화면 "많이 찾는 물건"에 먼저 나옵니다. 모르면 0.
+        type: number
+        default: 0
+      - name: sources
+        label: 근거로 삼은 안내
+        description: 구청·환경부 등 공식 안내문 이름과 주소. 꼭 하나 이상.
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: 안내문 이름 (날짜 포함)
+            type: string
+          - name: url
+            label: 주소
+            type: string
+      - name: updated
+        label: 정리한 날
+        type: date
+      - name: draft
+        label: 임시 저장 (사이트에 안 보이게)
+        type: boolean
+        default: false
+      - name: body
+        label: 더 쓸 내용 (선택)
+        type: text
+  - name: busan
+    label: 부산 구·군 신고처
+    type: file
+    path: data/busan-districts.yml
+    fields:
+      - {name: checked, label: 확인한 날, type: string}
+      - {name: source_name, label: 출처 이름, type: string}
+      - {name: source_url, label: 출처 주소, type: string}
+      - name: districts
+        label: 구·군
+        type: object
+        list: true
+        fields:
+          - {name: name, label: 구·군, type: string}
+          - {name: how, label: 신고 방법, type: string}
+          - {name: link, label: 주소, type: string}
+  - name: pages
+    label: 소개·방침 페이지
+    type: collection
+    path: content/pages
+    fields:
+      - {name: title, label: 제목, type: string}
+      - {name: slug, label: 주소용 영어 이름, type: string}
+      - {name: description, label: 설명, type: string}
+      - {name: body, label: 내용, type: text}
