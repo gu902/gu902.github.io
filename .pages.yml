@@ -1,3 +1,6 @@
+media:
+  input: media
+  output: /media
 content:
   - name: items
     label: 물건
@@ -48,6 +51,23 @@ content:
         label: 이렇게 버리세요 (순서)
         type: text
         list: true
+      - name: step_photos
+        label: 단계 사진 (직접 찍은 사진)
+        description: 사진을 넣으면 그 단계는 기본 그림 대신 사진이 나옵니다. 가로로 찍은 JPG가 좋아요.
+        type: object
+        list: true
+        fields:
+          - name: step
+            label: 몇 번째 단계
+            description: 위 "이렇게 버리세요"의 순서 번호 (1, 2, 3 …)
+            type: number
+          - name: photo
+            label: 사진
+            type: image
+          - name: alt
+            label: 사진 설명
+            description: 사진에 무엇이 보이는지 한 줄로 (예 단자에 테이프를 붙인 보조배터리)
+            type: string
       - name: cautions
         label: 주의할 점
         type: text
