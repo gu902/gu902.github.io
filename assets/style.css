@@ -168,7 +168,9 @@ tr.b-none td{color:var(--soft)}
 .hero-ill .hero-art{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:62%;object-fit:cover;object-position:right bottom;z-index:0}
 .hero-ill h1,.hero-ill .lead,.hero-ill form,.hero-ill .chips{max-width:560px}
 .hero-ill .hero-credit{color:#5d6a80}
-.hero-photo{background:linear-gradient(90deg,rgba(12,26,46,.82),rgba(12,26,46,.45)),var(--hero-img) center/cover no-repeat var(--band)}
+.hero-photo{background-color:var(--band)}
+.hero-photo .lead,.hero-photo .chips span{color:#e6edf7}
+.hero-photo h1,.hero-photo .lead{text-shadow:0 1px 8px rgba(0,0,0,.35)}
 @media(max-width:900px){
  .hero-ill .hero-art{position:static;display:block;width:100%;max-width:none;height:auto;max-height:220px;object-fit:cover;object-position:center bottom;order:2}
  .hero-ill{display:flex;flex-direction:column;padding-bottom:0}

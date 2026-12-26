@@ -224,6 +224,20 @@ def ad_slot(pre):
             '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>')
 
 
+import hashlib
+
+
+def _ver(rel):
+    """파일 내용이 바뀌면 주소 끝 ?v= 값이 바뀌어, 방문자 브라우저가 예전 파일을 쓰지 않게 합니다."""
+    try:
+        return hashlib.sha1(open(os.path.join(ROOT, rel), "rb").read()).hexdigest()[:8]
+    except OSError:
+        return TODAY.replace("-", "")
+
+
+ASSET_V = {k: _ver(f"assets/{k}") for k in ("style.css", "app.js")}
+
+
 def layout(pre, path, title, desc, main, jsonld=None, page_class="", sector=""):
     canon = f"{SITE_URL}/{path}" if SITE_URL else ""
     if canon.endswith("index.html"):
@@ -239,7 +253,7 @@ def layout(pre, path, title, desc, main, jsonld=None, page_class="", sector=""):
         '<meta name="theme-color" content="#16325c">',
         f'<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">',
         '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">',
-        f'<link rel="stylesheet" href="{pre}assets/style.css">',
+        f'<link rel="stylesheet" href="{pre}assets/style.css?v={ASSET_V["style.css"]}">',
     ]
     if canon:
         head += [f'<link rel="canonical" href="{e(canon)}">', f'<meta property="og:url" content="{e(canon)}">']
@@ -270,7 +284,7 @@ def layout(pre, path, title, desc, main, jsonld=None, page_class="", sector=""):
 <p><strong>{e(SITE)}</strong> · 버리는 법과 줄이는 법을 환경부·지자체 공식 안내를 바탕으로 정리했습니다. 배출 기준은 구·군 조례에 따라 다를 수 있으니 사는 곳 구·군청에 한 번 더 확인하세요.</p>
 <p><a href="{pre}dispose.html">버리는 법</a> · <a href="{pre}reduce.html">줄이는 법</a> · <a href="{pre}about.html">사이트 소개</a> · <a href="{pre}qa.html">묻고 답하기</a> · <a href="{pre}privacy.html">개인정보처리방침</a> · <a href="{pre}guides/bulky.html">전국 대형폐기물 신고처</a></p>
 </div></footer>
-<script src="{pre}assets/search-index.js"></script><script src="{pre}assets/bulky-data.js"></script><script src="{pre}assets/app.js"></script>
+<script src="{pre}assets/search-index.js"></script><script src="{pre}assets/bulky-data.js"></script><script src="{pre}assets/app.js?v={ASSET_V["app.js"]}"></script>
 </body></html>"""
     return "\n".join(head) + body
 
@@ -725,7 +739,8 @@ if _hs == "illustration" and _hi:
     hero_art = f'<img class="hero-art" src="{e(_hi)}" alt="" width="1200" height="640" decoding="async">'
 elif _hs == "photo" and _hi:
     hero_cls = " hero-photo"
-    hero_style = f' style="--hero-img:url(\'{e(_hi)}\')"'
+    hero_style = (' style="background-image:linear-gradient(90deg,rgba(12,26,46,.78),rgba(12,26,46,.4)),'
+                  f'url(\'{e(_hi)}\');background-size:cover;background-position:center;background-repeat:no-repeat"')
 _cn, _cu = str(HERO.get("credit") or "").strip(), str(HERO.get("credit_url") or "").strip()
 if hero_cls and _cn:
     hero_credit = (f'<p class="hero-credit"><a href="{e(_cu)}" rel="noopener" target="_blank">{e(_cn)}</a></p>'
