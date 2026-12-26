@@ -105,3 +105,21 @@ th{font-size:14px;color:var(--soft)}
 .step-fig.photo{aspect-ratio:auto;max-width:480px;background:none}
 .step-fig.photo img{height:auto}
 .step-t{font-size:17px}
+/* 묻고 답하기 */
+.cats a.nav-qa{background:var(--acc);color:#14213a;font-weight:700}
+.cats a.nav-qa:hover,.cats a.nav-qa:focus-visible{background:#ffd76b;color:#14213a}
+.btn{display:inline-block;background:var(--band);color:#fff;text-decoration:none;font-weight:800;padding:10px 20px;border-radius:12px;min-height:44px;box-sizing:border-box}
+.btn:hover,.btn:focus-visible{filter:brightness(1.15)}
+.ask-box{border-left:6px solid var(--acc);margin-top:18px}
+.ask-line{margin:14px 0;color:var(--soft)}
+.qa-form{margin:12px 0 6px;border-radius:12px;overflow:hidden;background:#fff}
+.qa-form iframe{display:block;width:100%;height:820px;border:0}
+.qa-q,.qa-a{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;font-size:15px;margin-right:6px;vertical-align:2px}
+.qa-q{background:var(--band);color:#fff}
+.qa-a{background:var(--acc);color:#14213a}
+.qa-card .qa-q{margin:0 0 -2px}
+.qa-ans{border-left:6px solid var(--acc)}
+.qa-rel ul{margin:4px 0;padding-left:20px}
+.results .none a.ask{color:var(--band);font-weight:700}
+:root[data-theme=dark] .results .none a.ask{color:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .results .none a.ask{color:var(--acc)}}

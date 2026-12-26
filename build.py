@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """버리는 법 사전 — 정적 사이트 생성기.
 
-content/items/*.md (물건), content/pages/*.md (소개·방침), data/busan-districts.yml,
-config.yml 을 읽어 dist/ 폴더에 완성된 사이트를 만듭니다.
+content/items/*.md (물건), content/pages/*.md (소개·방침), content/qa/*.md (묻고 답하기),
+data/busan-districts.yml, data/qa.yml (질문 양식 주소), config.yml 을 읽어 dist/ 폴더에 완성된 사이트를 만듭니다.
 필요한 것: Python 3.9 이상, PyYAML (pip install pyyaml)
           Pillow 가 있으면 media/ 사진을 알맞은 크기로 줄입니다 (없어도 동작).
 사용법: python3 build.py            -> dist/
@@ -115,6 +115,43 @@ if dup:
 pages = [read_front(f) for f in sorted(glob.glob(os.path.join(ROOT, "content", "pages", "*.md")))]
 busan = yaml.safe_load(open(os.path.join(ROOT, "data", "busan-districts.yml"), encoding="utf-8"))
 
+# ---------- 묻고 답하기 ----------
+_qa_cfg_path = os.path.join(ROOT, "data", "qa.yml")
+QA_CFG = (yaml.safe_load(open(_qa_cfg_path, encoding="utf-8")) or {}) if os.path.exists(_qa_cfg_path) else {}
+FORM_URL = str(QA_CFG.get("form_url") or "").strip()
+FORM_OK = re.fullmatch(r"https://(docs\.google\.com/forms/[A-Za-z0-9_/\-]+|forms\.gle/[A-Za-z0-9]+)(\?[A-Za-z0-9=&_.\-]*)?", FORM_URL)
+if FORM_URL and not FORM_OK:
+    print(f"경고: 질문 양식 주소는 구글 설문지 주소만 씁니다. 건너뜀: {FORM_URL}")
+    FORM_URL = ""
+FORM_EMBED = ""
+_m = re.fullmatch(r"(https://docs\.google\.com/forms/d/e/[A-Za-z0-9_\-]+/viewform)(\?.*)?", FORM_URL)
+if _m:
+    FORM_EMBED = _m.group(1) + "?embedded=true"
+
+qas = []
+for f in sorted(glob.glob(os.path.join(ROOT, "content", "qa", "*.md"))):
+    q = read_front(f)
+    if q.get("draft"):
+        continue
+    q["slug"] = str(q.get("slug") or os.path.splitext(os.path.basename(f))[0]).strip()
+    if not re.fullmatch(r"[a-z0-9-]+", q["slug"]):
+        raise SystemExit(f"묻고 답하기 주소용 이름은 영어 소문자·숫자·하이픈만: {f} -> {q['slug']}")
+    if not str(q.get("title") or "").strip() or not str(q.get("answer") or "").strip():
+        print(f"경고: 제목이나 답변이 비어 있어 건너뜀: {f}")
+        continue
+    q["items"] = [str(x).strip() for x in (q.get("items") or []) if x and str(x).strip() in slugs]
+    q["answered"] = str(q.get("answered") or q.get("asked") or TODAY)
+    q["asked"] = str(q.get("asked") or q["answered"])
+    qas.append(q)
+qas.sort(key=lambda q: (q["answered"], q["slug"]), reverse=True)
+_qs = [q["slug"] for q in qas]
+if len(set(_qs)) != len(_qs):
+    raise SystemExit("묻고 답하기에 같은 주소용 이름이 두 번 있습니다")
+QA_BY_ITEM = {}
+for q in qas:
+    for sl in q["items"]:
+        QA_BY_ITEM.setdefault(sl, []).append(q)
+
 
 def ad_slot(pre):
     if not ADS:
@@ -152,7 +189,8 @@ def layout(pre, path, title, desc, main, jsonld=None, page_class=""):
     for j in jsonld or []:
         head.append('<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     head.append("</head>")
-    nav = "".join(f'<a href="{pre}category/{c["slug"]}.html">{e(c["name"])}</a>' for c in CATS)
+    nav = f'<a class="nav-qa" href="{pre}qa.html">묻고 답하기</a>' + "".join(
+        f'<a href="{pre}category/{c["slug"]}.html">{e(c["name"])}</a>' for c in CATS)
     body = f"""<body class="{page_class}">
 <header class="top"><div class="wrap top-in">
 <a class="logo" href="{pre}index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="9" width="18" height="20" rx="3"/><rect x="5" y="5" width="22" height="4" rx="2"/><rect x="13" y="2" width="6" height="3" rx="1.5"/></svg>{e(SITE)}</a>
@@ -161,7 +199,7 @@ def layout(pre, path, title, desc, main, jsonld=None, page_class=""):
 <main>{main}</main>
 <footer class="foot"><div class="wrap">
 <p><strong>{e(SITE)}</strong> · 환경부·지자체 공식 안내를 바탕으로 정리했습니다. 배출 기준은 구·군 조례에 따라 다를 수 있으니 사는 곳 구·군청에 한 번 더 확인하세요.</p>
-<p><a href="{pre}about.html">사전 소개</a> · <a href="{pre}privacy.html">개인정보처리방침</a> · <a href="{pre}guides/busan-bulky.html">부산 대형폐기물 신고</a></p>
+<p><a href="{pre}about.html">사전 소개</a> · <a href="{pre}qa.html">묻고 답하기</a> · <a href="{pre}privacy.html">개인정보처리방침</a> · <a href="{pre}guides/busan-bulky.html">부산 대형폐기물 신고</a></p>
 </div></footer>
 <script src="{pre}assets/search-index.js"></script><script src="{pre}assets/app.js"></script>
 </body></html>"""
@@ -256,6 +294,20 @@ def card(it, pre):
             f'<span class="card-a">{e(it["answer"])}</span></a>')
 
 
+def qa_card(q, pre):
+    plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", str(q["answer"]))
+    plain = re.sub(r"[*#>`-]+", " ", plain)
+    plain = re.sub(r"\s+", " ", plain).strip()
+    return (f'<a class="card qa-card" href="{pre}qa/{q["slug"]}.html"><span class="qa-q">Q</span>'
+            f'<span class="card-t">{e(q["title"])}</span>'
+            f'<span class="card-a">{e(plain[:120])}</span><span class="small">{e(q["answered"])} 답변</span></a>')
+
+
+def ask_box(pre):
+    return (f'<section class="box ask-box"><h2>찾는 내용이 없나요?</h2><p>버리는 방법이 궁금한 물건을 남겨 주시면 '
+            f'공식 안내를 찾아 답을 올려 드립니다.</p><p><a class="btn" href="{pre}qa.html#ask">질문 남기기</a></p></section>')
+
+
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT)
@@ -289,6 +341,12 @@ for it in items:
     fire = ('<p class="fire-note">잘못 버리면 수거차나 선별장에서 불이 날 수 있는 물건입니다.</p>'
             if it.get("fire") else "")
     body_html = md(it.get("body", ""))
+    item_qas = QA_BY_ITEM.get(it["slug"], [])
+    qa_sec = ""
+    if item_qas:
+        qa_sec = ('<section class="box qa-rel"><h2>이 물건에 대한 질문</h2><ul>'
+                  + "".join(f'<li><a href="../qa/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in item_qas[:8])
+                  + '</ul></section>')
     main = f"""
 <section class="hero item-hero"><div class="wrap">
 <p class="crumb"><a href="../index.html">처음</a> › <a href="../category/{cat['slug']}.html">{e(cat['name'])}</a></p>
@@ -304,6 +362,8 @@ for it in items:
 {f'<section class="box prose">{body_html}</section>' if body_html.strip() else ''}
 <section class="box src"><h2>근거로 삼은 안내</h2><ul>{srcs}</ul>
 <p class="small">정리한 날 {e(it['updated'])}. 배출 기준은 구·군 조례에 따라 다를 수 있습니다. 사는 곳 구·군청이나 행정복지센터에 한 번 더 확인하세요.</p></section>
+{qa_sec}
+<p class="ask-line">더 궁금한 점이 있으면 <a href="../qa.html#ask">묻고 답하기</a>에 남겨 주세요.</p>
 {f'<section class="related"><h2>{e(cat["name"])} 다른 물건</h2><div class="grid">{rel_html}</div></section>' if rel_html else ''}
 </div>"""
     title = f"{it['title']} 버리는 법 | {SITE}"
@@ -362,6 +422,51 @@ for p in pages:
     write(f"{p['slug']}.html", layout("", f"{p['slug']}.html", f"{p['title']} | {SITE}", p.get("description", ""), main, None, "page-plain"))
     sitemap.append((f"{p['slug']}.html", TODAY))
 
+# ---------- 묻고 답하기 페이지 ----------
+intro = md(str(QA_CFG.get("intro") or "버리는 방법이 궁금한 물건을 적어 주세요. 공식 안내를 찾아 확인한 뒤 이 페이지에 답을 올려 드립니다. 이름, 전화번호, 집 주소 같은 개인정보는 적지 마세요."))
+if FORM_EMBED:
+    form_html = (f'<div class="qa-form"><iframe src="{e(FORM_EMBED)}" title="질문 남기기" loading="lazy">불러오는 중…</iframe></div>'
+                 f'<p class="small">양식이 잘 안 보이면 <a href="{e(FORM_URL)}" rel="noopener" target="_blank">새 창에서 질문하기</a>를 눌러 주세요.</p>')
+elif FORM_URL:
+    form_html = f'<p><a class="btn" href="{e(FORM_URL)}" rel="noopener" target="_blank">질문 남기러 가기</a></p>'
+else:
+    form_html = '<p class="small">질문 받기를 준비하고 있습니다. 곧 열어 둘게요.</p>'
+qa_cards = "".join(qa_card(q, "") for q in qas) or '<p class="empty">아직 올라온 답변이 없습니다. 첫 질문을 남겨 주세요.</p>'
+main = f"""<section class="hero cat-hero"><div class="wrap"><p class="crumb"><a href="index.html">처음</a></p>
+<h1>묻고 답하기</h1><p class="lead">사전에 없는 물건이나 헷갈리는 점을 물어보세요. 공식 안내를 찾아 답을 올려 드립니다.</p></div></section>
+<div class="wrap item-body">
+<section class="box" id="ask"><h2>질문 남기기</h2>{intro}{form_html}
+<p class="small">답변은 보통 하루 이틀 안에 이 페이지에 올라갑니다. 같은 질문이 여러 번 오면 하나로 묶어 답합니다. 광고나 사이트 주제와 맞지 않는 글에는 답하지 않습니다.</p></section>
+{ad_slot("")}
+<section class="related"><h2>답변 모음</h2><div class="grid qa-grid">{qa_cards}</div></section>
+</div>"""
+write("qa.html", layout("", "qa.html", f"묻고 답하기 | {SITE}",
+                        "버리는 방법이 궁금한 물건을 물어보면 공식 안내를 찾아 답해 드립니다. 지금까지 받은 질문과 답변 모음.", main, None, "page-qa"))
+sitemap.append(("qa.html", qas[0]["answered"] if qas else TODAY))
+
+for q in qas:
+    pre = "../"
+    rel = [i for i in items if i["slug"] in q["items"]]
+    rel_html = "".join(card(i, pre) for i in rel)
+    region = f'<p class="small">지역: {e(str(q["region"]))}</p>' if q.get("region") else ""
+    question = str(q.get("question") or q["title"])
+    main = f"""<section class="hero cat-hero"><div class="wrap"><p class="crumb"><a href="../index.html">처음</a> › <a href="../qa.html">묻고 답하기</a></p>
+<h1>{e(q['title'])}</h1></div></section>
+<div class="wrap item-body">
+<section class="box qa-ask"><h2><span class="qa-q">Q</span> 받은 질문</h2><p>{inline(question)}</p>{region}<p class="small">{e(q['asked'])} 질문</p></section>
+<section class="box qa-ans"><h2><span class="qa-a">A</span> 답변</h2>{md(str(q['answer']))}
+<p class="small">{e(q['answered'])} 답변. 배출 기준은 구·군 조례에 따라 다를 수 있습니다. 사는 곳 구·군청이나 행정복지센터에 한 번 더 확인하세요.</p></section>
+{ad_slot(pre)}
+{f'<section class="related"><h2>관련 물건</h2><div class="grid">{rel_html}</div></section>' if rel_html else ''}
+<p class="ask-line"><a href="../qa.html">다른 질문 보기</a> · <a href="../qa.html#ask">질문 남기기</a></p>
+</div>"""
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
+        "@type": "Question", "name": q["title"],
+        "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\s+", " ", str(q["answer"])).strip()}}]}
+    desc = re.sub(r"\s+", " ", str(q["answer"])).strip()[:150]
+    write(f"qa/{q['slug']}.html", layout(pre, f"qa/{q['slug']}.html", f"{q['title']} | {SITE}", desc, main, [faq], "page-qa"))
+    sitemap.append((f"qa/{q['slug']}.html", q["answered"]))
+
 # ---------- 첫 화면 ----------
 pre = ""
 popular = "".join(f'<a class="chip" href="items/{i["slug"]}.html">{e(i["title"])}</a>' for i in by_pop[:12])
@@ -379,6 +484,7 @@ main = f"""<section class="hero home-hero"><div class="wrap">
 <section class="tiles">{cat_tiles}</section>
 {ad_slot(pre)}
 <section class="related fire-sec"><h2>잘못 버리면 불나는 물건</h2><p class="lead2">배터리와 가스가 든 물건은 수거차와 선별장에서 눌리면 불이 납니다. 버리기 전에 꼭 확인하세요.</p><div class="grid">{fire_cards}</div></section>
+{ask_box(pre)}
 <section class="box"><h2>부산에 사신다면</h2><p>대형폐기물 신고처는 구·군마다 다릅니다. <a href="guides/busan-bulky.html">부산 16개 구·군 신고하는 곳</a>을 모아 두었습니다.</p></section>
 </div>"""
 site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, **({"url": SITE_URL + "/"} if SITE_URL else {})}
@@ -396,4 +502,4 @@ else:
 if ADS and ADS.startswith("ca-pub-"):
     write("ads.txt", f"google.com, {ADS.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
 open(os.path.join(OUT, ".nojekyll"), "w").close()
-print(f"완료: 물건 {len(items)}개, 페이지 {len(sitemap)}개 -> {OUT}")
+print(f"완료: 물건 {len(items)}개, 묻고 답하기 {len(qas)}개, 페이지 {len(sitemap)}개 -> {OUT}")

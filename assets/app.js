@@ -44,7 +44,7 @@
       if (!q) { list.hidden = true; list.innerHTML = ''; return; }
       list.innerHTML = hits.length
         ? hits.map((d, i) => `<li><a href="${pre}items/${encodeURIComponent(d.s)}.html" class="${i === on ? 'on' : ''}"><span>${esc(d.t)}</span><small>${esc((d.m || []).join(' · '))}</small></a></li>`).join('')
-        : `<li><span class="none">"${esc(q)}"은(는) 아직 사전에 없어요. 비슷한 이름으로 찾아보거나, 사는 곳 구·군청 청소 담당 부서에 물어보세요.</span></li>`;
+        : `<li><span class="none">"${esc(q)}"은(는) 아직 사전에 없어요. 비슷한 이름으로 찾아보거나, <a class="ask" href="${pre}qa.html">묻고 답하기</a>에 질문을 남겨 주세요.</span></li>`;
       list.hidden = false;
     };
     const mark = () => list.querySelectorAll('a').forEach((a, i) => a.classList.toggle('on', i === on));

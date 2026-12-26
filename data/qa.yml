@@ -1,0 +1,5 @@
+# 묻고 답하기 설정. 질문 양식(구글 설문지) 주소를 form_url 에 넣으면 qa.html 에 양식이 나옵니다.
+form_url: "https://docs.google.com/forms/d/e/1FAIpQLScIxefgfyIpVts2k9Ts2JJzUDruUsz7RTsXy1hlh7fBNx9Fbg/viewform"
+intro: |
+  버리는 방법이 궁금한 물건을 적어 주세요. 공식 안내를 찾아 확인한 뒤 이 페이지에 답을 올려 드립니다.
+  이름, 전화번호, 집 주소 같은 개인정보는 적지 마세요.
