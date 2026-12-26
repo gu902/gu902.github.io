@@ -1,7 +1,7 @@
 # 사이트 기본 설정. 공개할 때 site_url과 광고 번호만 채우면 됩니다.
-site_name: 버리는 법 사전
-tagline: 헷갈리는 물건, 어떻게 버리는지 한 번에 찾아보세요
-description: 이불, 보조배터리, 프라이팬, 깨진 유리, 폐의약품까지. 물건별로 어떻게 버리는지 공식 안내를 바탕으로 쉽게 정리한 생활 사전입니다. 부산 구·군 기준 안내도 함께 담았습니다.
+site_name: Small Life의 모든 것
+tagline: 버리는 법부터 줄이는 법까지, 작고 가볍게 사는 생활 정보
+description: 헷갈리는 물건을 어떻게 버리는지, 일회용품·포장·음식물 쓰레기를 어떻게 줄이고 옷장·방을 어떻게 정리하는지 공식 안내를 바탕으로 쉽게 정리한 생활 정보 사이트입니다. 전국 시·군·구별 대형폐기물 신고처도 모았습니다.
 # 공개 주소 (예: https://아이디.github.io/저장소이름). 비워 두면 sitemap과 canonical 주소를 만들지 않습니다.
 site_url: "https://gu902.github.io"
 # 구글 애드센스 게시자 번호 (예: ca-pub-1234567890123456). 승인 전에는 비워 두세요.
@@ -11,6 +11,7 @@ google_site_verification: "z0EqnrdK8KomkyxY0PFPskyu5PB83W8S5jtZsWo9Ico"
 naver_site_verification: "6e0556de66057846cd964caa23a1521d495ddaa4"
 # 문의 받을 이메일 (개인정보처리방침과 소개 페이지에 나옵니다)
 contact_email: ""
+# 버리는 법 분류
 categories:
   - {slug: recycle, name: 재활용품, desc: 종이·종이팩·페트병·유리병·캔·비닐·스티로폼}
   - {slug: kitchen, name: 주방용품, desc: 프라이팬·냄비·그릇·식용유}
@@ -21,3 +22,11 @@ categories:
   - {slug: appliance, name: 가전제품, desc: 소형 가전부터 냉장고까지}
   - {slug: large, name: 가구·대형, desc: 대형폐기물 신고가 필요한 것}
   - {slug: etc, name: 생활잡화, desc: 우산·거울·아이스팩·칫솔}
+# 줄이는 법 분류 (slug는 주소에 쓰이니 한 번 정하면 바꾸지 마세요)
+reduce_categories:
+  - {slug: disposable, name: 일회용품, desc: 컵·비닐봉투·빨대·배달 용기}
+  - {slug: packaging, name: 포장, desc: 택배·선물·과대 포장}
+  - {slug: food, name: 음식물, desc: 장보기·보관·남기지 않기}
+  - {slug: reuse, name: 다시 쓰기·나누기, desc: 고쳐 쓰기·중고 거래·나눔}
+  - {slug: home, name: 살림 줄이기, desc: 안 쓰는 물건 정리·덜 사기}
+  - {slug: tidy, name: 정리, desc: 옷장·책상·방을 비우고 정리하기}

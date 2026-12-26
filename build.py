@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""버리는 법 사전 — 정적 사이트 생성기.
+"""Small Life의 모든 것 — 정적 사이트 생성기. 두 섹터: 버리는 법(물건) / 줄이는 법.
 
-content/items/*.md (물건), content/pages/*.md (소개·방침), content/qa/*.md (묻고 답하기),
-data/busan-districts.yml, data/qa.yml (질문 양식 주소), config.yml 을 읽어 dist/ 폴더에 완성된 사이트를 만듭니다.
+content/items/*.md (버리는 법 물건), content/reduce/*.md (줄이는 법 글), content/pages/*.md (소개·방침), content/qa/*.md (묻고 답하기),
+data/bulky-waste.yml (전국 대형폐기물 신고처), data/qa.yml (질문 양식 주소), config.yml 을 읽어 dist/ 폴더에 완성된 사이트를 만듭니다.
 필요한 것: Python 3.9 이상, PyYAML (pip install pyyaml)
           Pillow 가 있으면 media/ 사진을 알맞은 크기로 줄입니다 (없어도 동작).
 사용법: python3 build.py            -> dist/
@@ -84,11 +84,13 @@ def md(text):
 
 
 cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yml"), encoding="utf-8"))
-SITE = cfg.get("site_name", "버리는 법 사전")
+SITE = cfg.get("site_name", "Small Life의 모든 것")
 SITE_URL = (cfg.get("site_url") or "").rstrip("/")
 ADS = (cfg.get("adsense_client") or "").strip()
 CATS = cfg["categories"]
 CAT_BY_NAME = {c["name"]: c for c in CATS}
+RCATS = cfg.get("reduce_categories") or []
+RCAT_BY_NAME = {c["name"]: c for c in RCATS}
 TODAY = datetime.date.today().isoformat()
 
 items = []
@@ -112,8 +114,69 @@ dup = {s for s in slugs if slugs.count(s) > 1}
 if dup:
     raise SystemExit(f"같은 slug가 두 번 있습니다: {dup}")
 
+# ---------- 줄이는 법 글 ----------
+reduces = []
+for f in sorted(glob.glob(os.path.join(ROOT, "content", "reduce", "*.md"))):
+    r = read_front(f)
+    if r.get("draft"):
+        continue
+    r["slug"] = str(r.get("slug") or os.path.splitext(os.path.basename(f))[0]).strip()
+    if not re.fullmatch(r"[a-z0-9-]+", r["slug"]):
+        raise SystemExit(f"줄이는 법 주소용 이름은 영어 소문자·숫자·하이픈만: {f} -> {r['slug']}")
+    if r.get("category") not in RCAT_BY_NAME:
+        raise SystemExit(f"줄이는 법에 없는 분류 '{r.get('category')}': {f}")
+    if not str(r.get("title") or "").strip() or not str(r.get("summary") or "").strip():
+        print(f"경고: 제목이나 한 줄 요약이 비어 있어 건너뜀: {f}")
+        continue
+    for k in ("aliases", "steps", "tips", "sources"):
+        r[k] = [x for x in (r.get(k) or []) if x]
+    r["items"] = [str(x).strip() for x in (r.get("items") or []) if x and str(x).strip() in slugs]
+    r["updated"] = str(r.get("updated") or TODAY)
+    r["popular"] = int(r.get("popular") or 0)
+    reduces.append(r)
+_rs = [r["slug"] for r in reduces]
+if len(set(_rs)) != len(_rs):
+    raise SystemExit("줄이는 법에 같은 주소용 이름이 두 번 있습니다")
+reduces.sort(key=lambda r: (r["updated"], r["slug"]), reverse=True)
+REDUCE_BY_ITEM = {}
+for r in reduces:
+    for sl in r["items"]:
+        REDUCE_BY_ITEM.setdefault(sl, []).append(r)
+
 pages = [read_front(f) for f in sorted(glob.glob(os.path.join(ROOT, "content", "pages", "*.md")))]
-busan = yaml.safe_load(open(os.path.join(ROOT, "data", "busan-districts.yml"), encoding="utf-8"))
+BULKY = yaml.safe_load(open(os.path.join(ROOT, "data", "bulky-waste.yml"), encoding="utf-8")) or {}
+SIDOS = []
+for _sd in BULKY.get("sidos") or []:
+    if not re.fullmatch(r"[a-z0-9-]+", str(_sd.get("slug") or "")):
+        raise SystemExit(f"대형폐기물 시·도 주소용 이름이 이상합니다: {_sd.get('name')}")
+    _ds = []
+    for _d in _sd.get("districts") or []:
+        _link = str(_d.get("link") or "").strip()
+        if _link and not re.fullmatch(r"https?://[^\s\"'<>]+", _link):
+            print(f"경고: 대형폐기물 주소를 건너뜀 ({_sd['name']} {_d.get('name')}): {_link}")
+            _link = ""
+        _ok = str(_d.get("check") or "none") in ("page", "search")
+        _ds.append({"name": str(_d.get("name") or "").strip(), "how": str(_d.get("how") or "").strip(),
+                    "link": _link if _ok else "", "ok": _ok})
+    SIDOS.append({"name": _sd["name"], "slug": _sd["slug"], "districts": _ds})
+BULKY_CHECKED = str(BULKY.get("checked") or TODAY)
+
+
+def bulky_href(pre, slug):
+    """시·도별 신고처 페이지 주소. 부산은 예전 주소(guides/busan-bulky.html)를 그대로 씁니다."""
+    return f"{pre}guides/busan-bulky.html" if slug == "busan" else f"{pre}guides/bulky/{slug}.html"
+
+
+def bulky_box(pre):
+    opts = "".join(f'<option value="{e(sd["slug"])}">{e(sd["name"])}</option>' for sd in SIDOS)
+    links = " · ".join(f'<a href="{bulky_href(pre, sd["slug"])}">{e(sd["name"])}</a>' for sd in SIDOS)
+    return (f'<section class="box bulky-box"><h2>우리 동네 대형폐기물 신고하는 곳</h2>'
+            f'<p>가구, 솜이불, 큰 가전처럼 봉투에 안 들어가는 물건은 사는 시·군·구에 신고하고 버립니다. 사는 곳을 고르면 신고하는 곳을 알려 드려요.</p>'
+            f'<div class="bulky-pick" data-pre="{pre}"><select class="b-sido" aria-label="시·도"><option value="">시·도 고르기</option>{opts}</select>'
+            f'<select class="b-gu" aria-label="시·군·구" disabled><option value="">시·군·구 고르기</option></select></div>'
+            f'<div class="bulky-out" aria-live="polite"></div>'
+            f'<p class="small">시·도별 전체 목록: {links}</p>'
+            f'<p><a class="more" href="{pre}guides/bulky.html">전국 대형폐기물 신고 안내 보기</a></p></section>')
 
 # ---------- 묻고 답하기 ----------
 _qa_cfg_path = os.path.join(ROOT, "data", "qa.yml")
@@ -161,7 +224,7 @@ def ad_slot(pre):
             '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>')
 
 
-def layout(pre, path, title, desc, main, jsonld=None, page_class=""):
+def layout(pre, path, title, desc, main, jsonld=None, page_class="", sector=""):
     canon = f"{SITE_URL}/{path}" if SITE_URL else ""
     if canon.endswith("index.html"):
         canon = canon[: -len("index.html")]
@@ -169,7 +232,7 @@ def layout(pre, path, title, desc, main, jsonld=None, page_class=""):
         '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
         f"<title>{e(title)}</title>",
-        f'<meta name="claude:search" content="물건 이름을 검색하면 어떻게 버리는지 알려 주는 생활 사전 사이트입니다. 분리배출, 종량제봉투, 대형폐기물, 폐건전지 수거함 같은 배출 방법을 물건별 카드로 보여 주며 부산 구·군 안내를 함께 담았습니다. 쓰레기 분리수거 백과사전과 비슷합니다.">',
+        f'<meta name="claude:search" content="작고 가볍게 사는 생활 정보 사이트입니다. 버리는 법 섹터는 물건 이름을 검색하면 분리배출, 종량제봉투, 대형폐기물, 폐건전지 수거함 같은 배출 방법을 알려 주고 전국 시·군·구별 대형폐기물 신고처를 모았습니다. 줄이는 법 섹터는 일회용품, 포장, 음식물 쓰레기를 줄이는 방법과 옷장·책상·방 정리하는 법을 공식 안내를 바탕으로 정리합니다.">',
         f'<meta name="description" content="{e(desc)}">',
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="{e(SITE)}">',
         f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">',
@@ -189,19 +252,25 @@ def layout(pre, path, title, desc, main, jsonld=None, page_class=""):
     for j in jsonld or []:
         head.append('<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     head.append("</head>")
-    nav = f'<a class="nav-qa" href="{pre}qa.html">묻고 답하기</a>' + "".join(
-        f'<a href="{pre}category/{c["slug"]}.html">{e(c["name"])}</a>' for c in CATS)
+    on = lambda k: ' on' if sector == k else ''
+    nav = (f'<a class="nav-sec{on("dispose")}" href="{pre}dispose.html">버리는 법</a>'
+           f'<a class="nav-sec{on("reduce")}" href="{pre}reduce.html">줄이는 법</a>'
+           f'<a class="nav-qa" href="{pre}qa.html">묻고 답하기</a>')
+    if sector == "reduce":
+        nav += "".join(f'<a href="{pre}reduce/category/{c["slug"]}.html">{e(c["name"])}</a>' for c in RCATS)
+    elif sector == "dispose":
+        nav += "".join(f'<a href="{pre}category/{c["slug"]}.html">{e(c["name"])}</a>' for c in CATS)
     body = f"""<body class="{page_class}">
 <header class="top"><div class="wrap top-in">
-<a class="logo" href="{pre}index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="9" width="18" height="20" rx="3"/><rect x="5" y="5" width="22" height="4" rx="2"/><rect x="13" y="2" width="6" height="3" rx="1.5"/></svg>{e(SITE)}</a>
-<form class="search mini" role="search" data-pre="{pre}"><input type="search" placeholder="물건 이름 검색 (예: 이불)" aria-label="물건 이름 검색" autocomplete="off"><ul class="results" hidden></ul></form>
+<a class="logo" href="{pre}index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 5C13 5 6 11 6 20c0 2.2.6 4.3 1.6 6.1L5 28.7 6.3 30l2.6-2.6C10.7 28.4 12.8 29 15 29c8 0 12-7 11-24zM9.6 26.2C12 20 16 15.5 21 12.5c-4 3.6-7 8-9 13.3a10 10 0 0 1-2.4.4z"/></svg>{e(SITE)}</a>
+<form class="search mini" role="search" data-pre="{pre}"><input type="search" placeholder="검색 (예: 이불, 택배 상자)" aria-label="사이트 검색" autocomplete="off"><ul class="results" hidden></ul></form>
 </div><nav class="cats wrap scroll" aria-label="분류">{nav}</nav></header>
 <main>{main}</main>
 <footer class="foot"><div class="wrap">
-<p><strong>{e(SITE)}</strong> · 환경부·지자체 공식 안내를 바탕으로 정리했습니다. 배출 기준은 구·군 조례에 따라 다를 수 있으니 사는 곳 구·군청에 한 번 더 확인하세요.</p>
-<p><a href="{pre}about.html">사전 소개</a> · <a href="{pre}qa.html">묻고 답하기</a> · <a href="{pre}privacy.html">개인정보처리방침</a> · <a href="{pre}guides/busan-bulky.html">부산 대형폐기물 신고</a></p>
+<p><strong>{e(SITE)}</strong> · 버리는 법과 줄이는 법을 환경부·지자체 공식 안내를 바탕으로 정리했습니다. 배출 기준은 구·군 조례에 따라 다를 수 있으니 사는 곳 구·군청에 한 번 더 확인하세요.</p>
+<p><a href="{pre}dispose.html">버리는 법</a> · <a href="{pre}reduce.html">줄이는 법</a> · <a href="{pre}about.html">사이트 소개</a> · <a href="{pre}qa.html">묻고 답하기</a> · <a href="{pre}privacy.html">개인정보처리방침</a> · <a href="{pre}guides/bulky.html">전국 대형폐기물 신고처</a></p>
 </div></footer>
-<script src="{pre}assets/search-index.js"></script><script src="{pre}assets/app.js"></script>
+<script src="{pre}assets/search-index.js"></script><script src="{pre}assets/bulky-data.js"></script><script src="{pre}assets/app.js"></script>
 </body></html>"""
     return "\n".join(head) + body
 
@@ -294,6 +363,13 @@ def card(it, pre):
             f'<span class="card-a">{e(it["answer"])}</span></a>')
 
 
+def rcard(r, pre):
+    cat = RCAT_BY_NAME[r["category"]]
+    return (f'<a class="card r-card" href="{pre}reduce/{r["slug"]}.html"><span class="card-t">{e(r["title"])}</span>'
+            f'<span class="card-b"><span class="badge m-red">{e(cat["name"])}</span></span>'
+            f'<span class="card-a">{e(r["summary"])}</span></a>')
+
+
 def qa_card(q, pre):
     plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", str(q["answer"]))
     plain = re.sub(r"[*#>`-]+", " ", plain)
@@ -304,7 +380,7 @@ def qa_card(q, pre):
 
 
 def ask_box(pre):
-    return (f'<section class="box ask-box"><h2>찾는 내용이 없나요?</h2><p>버리는 방법이 궁금한 물건을 남겨 주시면 '
+    return (f'<section class="box ask-box"><h2>찾는 내용이 없나요?</h2><p>버리는 방법이나 줄이는 방법이 궁금한 것을 남겨 주시면 '
             f'공식 안내를 찾아 답을 올려 드립니다.</p><p><a class="btn" href="{pre}qa.html#ask">질문 남기기</a></p></section>')
 
 
@@ -315,8 +391,10 @@ shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
 copy_media()
 
 # ---------- 검색 색인 ----------
-index = [{"t": i["title"], "s": i["slug"], "a": i["aliases"], "c": i["category"],
-          "m": i["methods"][:2], "p": i["popular"]} for i in items]
+index = [{"t": i["title"], "s": i["slug"], "u": f"items/{i['slug']}.html", "k": "버리는 법", "a": i["aliases"],
+          "c": i["category"], "m": i["methods"][:2], "p": i["popular"]} for i in items]
+index += [{"t": r["title"], "s": r["slug"], "u": f"reduce/{r['slug']}.html", "k": "줄이는 법", "a": r["aliases"],
+           "c": r["category"], "m": [r["category"]], "p": r["popular"]} for r in reduces]
 write("assets/search-index.js", "window.SEARCH_INDEX=" + json.dumps(index, ensure_ascii=False) + ";")
 
 by_pop = sorted(items, key=lambda i: (-i["popular"], i["title"]))
@@ -332,16 +410,23 @@ for it in items:
         f'<li><a href="{e(s["url"])}" rel="noopener" target="_blank">{e(s["name"])}</a></li>' if s.get("url")
         else f"<li>{e(s.get('name', ''))}</li>" for s in it["sources"])
     region = ""
-    if it.get("region_note") or "대형폐기물" in it["methods"]:
-        link = ('<p><a class="more" href="../guides/busan-bulky.html">부산 구·군별 대형폐기물 신고하는 곳 보기</a></p>'
-                if "대형폐기물" in it["methods"] else "")
-        region = f'<section class="box region"><h2>부산에서는</h2><p>{inline(it.get("region_note") or "")}</p>{link}</section>'
+    if it.get("region_note"):
+        region = f'<section class="box region"><h2>부산에서는</h2><p>{inline(it.get("region_note") or "")}</p></section>'
+    if "대형폐기물" in it["methods"]:
+        region += ('<section class="box region"><h2>신고는 사는 시·군·구에</h2><p>대형폐기물은 사는 시·군·구에 신고하고 수수료를 낸 뒤 내놓습니다. '
+                   '신고하는 곳은 지역마다 다릅니다.</p><p><a class="more" href="../guides/bulky.html">전국 시·군·구별 대형폐기물 신고하는 곳 보기</a></p></section>')
     related = [x for x in items if x["category"] == it["category"] and x["slug"] != it["slug"]][:6]
     rel_html = "".join(card(x, pre) for x in related)
     fire = ('<p class="fire-note">잘못 버리면 수거차나 선별장에서 불이 날 수 있는 물건입니다.</p>'
             if it.get("fire") else "")
     body_html = md(it.get("body", ""))
     item_qas = QA_BY_ITEM.get(it["slug"], [])
+    item_rs = REDUCE_BY_ITEM.get(it["slug"], [])
+    red_sec = ""
+    if item_rs:
+        red_sec = ('<section class="box reduce-rel"><h2>버리기 전에, 줄여 볼까요</h2><ul>'
+                   + "".join(f'<li><a href="../reduce/{r["slug"]}.html">{e(r["title"])}</a></li>' for r in item_rs[:6])
+                   + '</ul></section>')
     qa_sec = ""
     if item_qas:
         qa_sec = ('<section class="box qa-rel"><h2>이 물건에 대한 질문</h2><ul>'
@@ -349,7 +434,7 @@ for it in items:
                   + '</ul></section>')
     main = f"""
 <section class="hero item-hero"><div class="wrap">
-<p class="crumb"><a href="../index.html">처음</a> › <a href="../category/{cat['slug']}.html">{e(cat['name'])}</a></p>
+<p class="crumb"><a href="../index.html">처음</a> › <a href="../dispose.html">버리는 법</a> › <a href="../category/{cat['slug']}.html">{e(cat['name'])}</a></p>
 <h1>{e(it['title'])} 버리는 법</h1>
 <div class="answer"><div class="badges">{badges(it['methods'])}</div><p>{inline(it['answer'])}</p></div>
 {fire}
@@ -362,6 +447,7 @@ for it in items:
 {f'<section class="box prose">{body_html}</section>' if body_html.strip() else ''}
 <section class="box src"><h2>근거로 삼은 안내</h2><ul>{srcs}</ul>
 <p class="small">정리한 날 {e(it['updated'])}. 배출 기준은 구·군 조례에 따라 다를 수 있습니다. 사는 곳 구·군청이나 행정복지센터에 한 번 더 확인하세요.</p></section>
+{red_sec}
 {qa_sec}
 <p class="ask-line">더 궁금한 점이 있으면 <a href="../qa.html#ask">묻고 답하기</a>에 남겨 주세요.</p>
 {f'<section class="related"><h2>{e(cat["name"])} 다른 물건</h2><div class="grid">{rel_html}</div></section>' if rel_html else ''}
@@ -374,9 +460,10 @@ for it in items:
         "acceptedAnswer": {"@type": "Answer", "text": it["answer"] + " " + " ".join(it["steps"])}}]}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": SITE, **({"item": SITE_URL + "/"} if SITE_URL else {})},
-        {"@type": "ListItem", "position": 2, "name": cat["name"], **({"item": f"{SITE_URL}/category/{cat['slug']}.html"} if SITE_URL else {})},
-        {"@type": "ListItem", "position": 3, "name": it["title"], **({"item": url} if url else {})}]}
-    write(f"items/{it['slug']}.html", layout(pre, f"items/{it['slug']}.html", title, desc, main, [faq, crumbs], "page-item"))
+        {"@type": "ListItem", "position": 2, "name": "버리는 법", **({"item": f"{SITE_URL}/dispose.html"} if SITE_URL else {})},
+        {"@type": "ListItem", "position": 3, "name": cat["name"], **({"item": f"{SITE_URL}/category/{cat['slug']}.html"} if SITE_URL else {})},
+        {"@type": "ListItem", "position": 4, "name": it["title"], **({"item": url} if url else {})}]}
+    write(f"items/{it['slug']}.html", layout(pre, f"items/{it['slug']}.html", title, desc, main, [faq, crumbs], "page-item", "dispose"))
     sitemap.append((f"items/{it['slug']}.html", it["updated"]))
 
 # ---------- 분류 페이지 ----------
@@ -385,33 +472,75 @@ for c in CATS:
     lst = sorted([i for i in items if i["category"] == c["name"]], key=lambda i: (-i["popular"], i["title"]))
     cards = "".join(card(i, pre) for i in lst) or '<p class="empty">아직 등록된 물건이 없습니다.</p>'
     main = f"""<section class="hero cat-hero"><div class="wrap">
-<p class="crumb"><a href="../index.html">처음</a></p><h1>{e(c['name'])}</h1><p class="lead">{e(c['desc'])} · {len(lst)}개</p></div></section>
+<p class="crumb"><a href="../index.html">처음</a> › <a href="../dispose.html">버리는 법</a></p><h1>{e(c['name'])}</h1><p class="lead">{e(c['desc'])} · {len(lst)}개</p></div></section>
 <div class="wrap"><div class="grid">{cards}</div>{ad_slot(pre)}</div>"""
     write(f"category/{c['slug']}.html", layout(pre, f"category/{c['slug']}.html", f"{c['name']} 버리는 법 모음 | {SITE}",
-                                                f"{c['name']}({c['desc']}) 버리는 법을 물건별로 정리했습니다.", main, None, "page-cat"))
+                                                f"{c['name']}({c['desc']}) 버리는 법을 물건별로 정리했습니다.", main, None, "page-cat", "dispose"))
     sitemap.append((f"category/{c['slug']}.html", TODAY))
 
-# ---------- 부산 대형폐기물 안내 ----------
-rows = "".join(
-    f'<tr><td>{e(d["name"])}</td><td>{e(d["how"])}</td><td><a href="{e(d["link"])}" rel="noopener" target="_blank">바로가기</a></td></tr>'
-    for d in busan["districts"])
-main = f"""<section class="hero cat-hero"><div class="wrap"><p class="crumb"><a href="../index.html">처음</a> › <a href="../category/large.html">가구·대형</a></p>
-<h1>부산 구·군별 대형폐기물 신고</h1><p class="lead">가구, 솜이불, 소화기처럼 봉투에 안 들어가는 물건은 사는 구·군에 신고하고 수수료를 낸 뒤 내놓습니다.</p></div></section>
-<div class="wrap item-body">
-<section class="box"><h2>신고 순서</h2><ol class="steps">
-<li>아래 표에서 사는 구·군의 신고처로 들어갑니다. 인터넷이 어려우면 행정복지센터에서도 신고할 수 있습니다.</li>
+# ---------- 전국 대형폐기물 신고처 ----------
+write("assets/bulky-data.js", "window.BULKY_DATA=" + json.dumps(
+    [{"n": sd["name"], "s": sd["slug"], "d": [{"n": d["name"], "h": d["how"], "l": d["link"], "o": d["ok"]} for d in sd["districts"]]}
+     for sd in SIDOS], ensure_ascii=False) + ";")
+
+BULKY_STEPS = """<section class="box"><h2>신고 순서</h2><ol class="steps">
+<li>아래 표에서 사는 시·군·구의 신고처로 들어갑니다. 인터넷이 어려우면 읍·면·동 행정복지센터에서도 신고할 수 있습니다.</li>
 <li>품목과 크기를 고르고 수수료를 냅니다.</li>
-<li>받은 필증을 붙이거나 신고번호를 적어 정해진 날, 정해진 곳에 내놓습니다.</li></ol></section>
-<section class="box"><h2>구·군별 신고하는 곳</h2><table class="stack"><thead><tr><th>구·군</th><th>신고 방법</th><th>주소</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="small">{e(busan.get('source_name', ''))}을 바탕으로 {e(str(busan.get('checked', '')))}에 정리했습니다. 신고 방법은 바뀔 수 있으니 구·군청에 확인하세요.</p></section>
-<section class="box warn"><h2>돈 안 들이고 버리는 방법</h2><ul>
-<li>냉장고·세탁기·TV·에어컨 같은 큰 가전은 신고하지 말고 <a href="../items/large-appliance.html">폐가전 무상방문수거</a>를 이용하면 무료입니다.</li>
-<li>상태 좋은 가구는 중고 거래나 재활용센터로 보내면 수수료가 들지 않습니다.</li></ul></section>
-{ad_slot('../')}
+<li>받은 필증을 붙이거나 신고번호를 적어 정해진 날, 정해진 곳에 내놓습니다.</li></ol></section>"""
+BULKY_FREE = """<section class="box warn"><h2>돈 안 들이고 버리는 방법</h2><ul>
+<li>냉장고·세탁기·TV·에어컨 같은 큰 가전은 신고하지 말고 <a href="{pre}items/large-appliance.html">폐가전 무상방문수거</a>를 이용하면 무료입니다.</li>
+<li>상태 좋은 가구는 중고 거래나 재활용센터로 보내면 수수료가 들지 않습니다.</li></ul></section>"""
+
+
+def bulky_rows(sd):
+    out = []
+    for d in sd["districts"]:
+        if d["ok"]:
+            go = (f'<a href="{e(d["link"])}" rel="noopener" target="_blank">바로가기</a>' if d["link"] else "")
+            out.append(f'<tr><td>{e(d["name"])}</td><td>{e(d["how"])}</td><td>{go}</td></tr>')
+        else:
+            out.append(f'<tr class="b-none"><td>{e(d["name"])}</td><td>확인 중입니다. {e(d["name"])} 누리집에서 "대형폐기물"을 찾거나 행정복지센터에 물어보세요.</td><td></td></tr>')
+    return "".join(out)
+
+
+total_d = sum(len(sd["districts"]) for sd in SIDOS)
+ok_d = sum(1 for sd in SIDOS for d in sd["districts"] if d["ok"])
+for sd in SIDOS:
+    pre = "../" if sd["slug"] == "busan" else "../../"
+    path = "guides/busan-bulky.html" if sd["slug"] == "busan" else f"guides/bulky/{sd['slug']}.html"
+    n = len(sd["districts"])
+    main = f"""<section class="hero cat-hero"><div class="wrap"><p class="crumb"><a href="{pre}index.html">처음</a> › <a href="{pre}dispose.html">버리는 법</a> › <a href="{pre}guides/bulky.html">전국 대형폐기물 신고</a></p>
+<h1>{e(sd['name'])} 대형폐기물 신고하는 곳</h1><p class="lead">가구, 솜이불, 소화기처럼 봉투에 안 들어가는 물건은 사는 시·군·구에 신고하고 수수료를 낸 뒤 내놓습니다. {e(sd['name'])} {n}개 시·군·구를 정리했습니다.</p></div></section>
+<div class="wrap item-body">
+{BULKY_STEPS}
+<section class="box"><h2>시·군·구별 신고하는 곳</h2><table class="stack"><thead><tr><th>시·군·구</th><th>신고 방법</th><th>주소</th></tr></thead><tbody>{bulky_rows(sd)}</tbody></table>
+<p class="small">각 시·군·구 공식 누리집과, 공식 누리집이 안내하는 신고 서비스를 바탕으로 {e(BULKY_CHECKED)}에 정리했습니다. 신고 방법은 바뀔 수 있으니 시·군·구청에 한 번 더 확인하세요.</p></section>
+{BULKY_FREE.replace("{pre}", pre)}
+{ad_slot(pre)}
+<p class="ask-line"><a href="{pre}guides/bulky.html">다른 시·도 보기</a></p>
 </div>"""
-write("guides/busan-bulky.html", layout("../", "guides/busan-bulky.html", f"부산 대형폐기물 신고 방법 (구·군별) | {SITE}",
-                                        "부산 16개 구·군의 대형폐기물 인터넷 신고처와 순서를 한눈에 정리했습니다.", main, None, "page-guide"))
-sitemap.append(("guides/busan-bulky.html", str(busan.get("checked", TODAY))))
+    write(path, layout(pre, path, f"{sd['name']} 대형폐기물 신고 방법 (시·군·구별) | {SITE}",
+                       f"{sd['name']} {n}개 시·군·구의 대형폐기물 신고하는 곳과 순서를 한눈에 정리했습니다.", main, None, "page-guide", "dispose"))
+    sitemap.append((path, BULKY_CHECKED))
+
+pre = "../"
+sido_tiles = "".join(
+    f'<a class="tile" href="{bulky_href(pre, sd["slug"])}"><strong>{e(sd["name"])}</strong><em>{len(sd["districts"])}개 시·군·구</em></a>'
+    for sd in SIDOS)
+main = f"""<section class="hero cat-hero"><div class="wrap"><p class="crumb"><a href="../index.html">처음</a> › <a href="../dispose.html">버리는 법</a> › <a href="../category/large.html">가구·대형</a></p>
+<h1>전국 대형폐기물 신고하는 곳</h1><p class="lead">대형폐기물은 사는 시·군·구마다 신고하는 곳이 다릅니다. 전국 시·군·구 {total_d}곳(세종시, 제주 행정시 포함) 가운데 {ok_d}곳을 공식 누리집으로 확인해 정리했습니다.</p></div></section>
+<div class="wrap item-body">
+{bulky_box(pre)}
+{BULKY_STEPS}
+<section class="related"><h2>시·도별 목록</h2><div class="tiles flat">{sido_tiles}</div></section>
+{BULKY_FREE.replace("{pre}", pre)}
+<p class="small">"확인 중"으로 적힌 곳은 아직 공식 안내를 찾지 못한 곳입니다. 확인되는 대로 채워 넣겠습니다. {e(BULKY_CHECKED)} 정리.</p>
+{ad_slot(pre)}
+</div>"""
+write("guides/bulky.html", layout(pre, "guides/bulky.html", f"전국 대형폐기물 신고 방법 (시·도 구·군별) | {SITE}",
+                                  f"전국 시·도 시·군·구별 대형폐기물 신고하는 곳을 한눈에 정리했습니다. 사는 곳을 고르면 신고처가 나옵니다.",
+                                  main, None, "page-guide", "dispose"))
+sitemap.append(("guides/bulky.html", BULKY_CHECKED))
 
 # ---------- 소개·방침 ----------
 for p in pages:
@@ -423,7 +552,7 @@ for p in pages:
     sitemap.append((f"{p['slug']}.html", TODAY))
 
 # ---------- 묻고 답하기 페이지 ----------
-intro = md(str(QA_CFG.get("intro") or "버리는 방법이 궁금한 물건을 적어 주세요. 공식 안내를 찾아 확인한 뒤 이 페이지에 답을 올려 드립니다. 이름, 전화번호, 집 주소 같은 개인정보는 적지 마세요."))
+intro = md(str(QA_CFG.get("intro") or "버리는 방법이나 줄이는 방법이 궁금한 것을 적어 주세요. 공식 안내를 찾아 확인한 뒤 이 페이지에 답을 올려 드립니다. 이름, 전화번호, 집 주소 같은 개인정보는 적지 마세요."))
 if FORM_EMBED:
     form_html = (f'<div class="qa-form"><iframe src="{e(FORM_EMBED)}" title="질문 남기기" loading="lazy">불러오는 중…</iframe></div>'
                  f'<p class="small">양식이 잘 안 보이면 <a href="{e(FORM_URL)}" rel="noopener" target="_blank">새 창에서 질문하기</a>를 눌러 주세요.</p>')
@@ -433,7 +562,7 @@ else:
     form_html = '<p class="small">질문 받기를 준비하고 있습니다. 곧 열어 둘게요.</p>'
 qa_cards = "".join(qa_card(q, "") for q in qas) or '<p class="empty">아직 올라온 답변이 없습니다. 첫 질문을 남겨 주세요.</p>'
 main = f"""<section class="hero cat-hero"><div class="wrap"><p class="crumb"><a href="index.html">처음</a></p>
-<h1>묻고 답하기</h1><p class="lead">사전에 없는 물건이나 헷갈리는 점을 물어보세요. 공식 안내를 찾아 답을 올려 드립니다.</p></div></section>
+<h1>묻고 답하기</h1><p class="lead">사이트에 없는 내용이나 헷갈리는 점을 물어보세요. 공식 안내를 찾아 답을 올려 드립니다.</p></div></section>
 <div class="wrap item-body">
 <section class="box" id="ask"><h2>질문 남기기</h2>{intro}{form_html}
 <p class="small">답변은 보통 하루 이틀 안에 이 페이지에 올라갑니다. 같은 질문이 여러 번 오면 하나로 묶어 답합니다. 광고나 사이트 주제와 맞지 않는 글에는 답하지 않습니다.</p></section>
@@ -441,7 +570,7 @@ main = f"""<section class="hero cat-hero"><div class="wrap"><p class="crumb"><a 
 <section class="related"><h2>답변 모음</h2><div class="grid qa-grid">{qa_cards}</div></section>
 </div>"""
 write("qa.html", layout("", "qa.html", f"묻고 답하기 | {SITE}",
-                        "버리는 방법이 궁금한 물건을 물어보면 공식 안내를 찾아 답해 드립니다. 지금까지 받은 질문과 답변 모음.", main, None, "page-qa"))
+                        "버리는 방법이나 줄이는 방법이 궁금한 것을 물어보면 공식 안내를 찾아 답해 드립니다. 지금까지 받은 질문과 답변 모음.", main, None, "page-qa"))
 sitemap.append(("qa.html", qas[0]["answered"] if qas else TODAY))
 
 for q in qas:
@@ -467,7 +596,88 @@ for q in qas:
     write(f"qa/{q['slug']}.html", layout(pre, f"qa/{q['slug']}.html", f"{q['title']} | {SITE}", desc, main, [faq], "page-qa"))
     sitemap.append((f"qa/{q['slug']}.html", q["answered"]))
 
-# ---------- 첫 화면 ----------
+# ---------- 줄이는 법 글 페이지 ----------
+for r in reduces:
+    pre = "../"
+    cat = RCAT_BY_NAME[r["category"]]
+    steps = "".join(f"<li>{inline(x)}</li>" for x in r["steps"])
+    tips = "".join(f"<li>{inline(x)}</li>" for x in r["tips"])
+    srcs = "".join(
+        f'<li><a href="{e(s["url"])}" rel="noopener" target="_blank">{e(s["name"])}</a></li>' if s.get("url")
+        else f"<li>{e(s.get('name', ''))}</li>" for s in r["sources"])
+    why = md(str(r.get("why") or ""))
+    body_html = md(r.get("body", ""))
+    rel_items = [i for i in items if i["slug"] in r["items"]]
+    rel_items_html = "".join(card(i, pre) for i in rel_items)
+    others = [x for x in reduces if x["category"] == r["category"] and x["slug"] != r["slug"]][:6]
+    others_html = "".join(rcard(x, pre) for x in others)
+    main = f"""
+<section class="hero item-hero reduce-hero"><div class="wrap">
+<p class="crumb"><a href="../index.html">처음</a> › <a href="../reduce.html">줄이는 법</a> › <a href="category/{cat['slug']}.html">{e(cat['name'])}</a></p>
+<h1>{e(r['title'])}</h1>
+<div class="answer"><div class="badges"><span class="badge m-red">{e(cat['name'])}</span></div><p>{inline(r['summary'])}</p></div>
+</div></section>
+<div class="wrap item-body">
+{f'<section class="box prose"><h2>왜 줄이면 좋을까요</h2>{why}</section>' if why.strip() else ''}
+{f'<section class="box"><h2>이렇게 줄여요</h2><ol class="steps">{steps}</ol></section>' if steps else ''}
+{f'<section class="box tip"><h2>알아 두면 좋은 점</h2><ul>{tips}</ul></section>' if tips else ''}
+{ad_slot(pre)}
+{f'<section class="box prose">{body_html}</section>' if body_html.strip() else ''}
+{f'<section class="related"><h2>다 쓴 뒤에는 이렇게 버리세요</h2><div class="grid">{rel_items_html}</div></section>' if rel_items_html else ''}
+<section class="box src"><h2>근거로 삼은 안내</h2><ul>{srcs}</ul>
+<p class="small">정리한 날 {e(r['updated'])}. 제도와 기준은 바뀔 수 있으니 안내문 원문을 한 번 더 확인하세요.</p></section>
+<p class="ask-line">더 궁금한 점이 있으면 <a href="../qa.html#ask">묻고 답하기</a>에 남겨 주세요.</p>
+{f'<section class="related"><h2>{e(cat["name"])} 다른 글</h2><div class="grid">{others_html}</div></section>' if others_html else ''}
+</div>"""
+    url = f"{SITE_URL}/reduce/{r['slug']}.html" if SITE_URL else ""
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": SITE, **({"item": SITE_URL + "/"} if SITE_URL else {})},
+        {"@type": "ListItem", "position": 2, "name": "줄이는 법", **({"item": f"{SITE_URL}/reduce.html"} if SITE_URL else {})},
+        {"@type": "ListItem", "position": 3, "name": cat["name"], **({"item": f"{SITE_URL}/reduce/category/{cat['slug']}.html"} if SITE_URL else {})},
+        {"@type": "ListItem", "position": 4, "name": r["title"], **({"item": url} if url else {})}]}
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": r["title"], "description": r["summary"][:150],
+           "dateModified": r["updated"], **({"mainEntityOfPage": url} if url else {})}
+    write(f"reduce/{r['slug']}.html", layout(pre, f"reduce/{r['slug']}.html", f"{r['title']} | {SITE}",
+                                             r["summary"][:150], main, [art, crumbs], "page-item page-reduce", "reduce"))
+    sitemap.append((f"reduce/{r['slug']}.html", r["updated"]))
+
+# ---------- 줄이는 법 분류 페이지 ----------
+for c in RCATS:
+    pre = "../../"
+    lst = [r for r in reduces if r["category"] == c["name"]]
+    cards = "".join(rcard(r, pre) for r in lst) or '<p class="empty">이 분류의 글을 준비하고 있습니다.</p>'
+    main = f"""<section class="hero cat-hero reduce-hero"><div class="wrap">
+<p class="crumb"><a href="../../index.html">처음</a> › <a href="../../reduce.html">줄이는 법</a></p><h1>{e(c['name'])}</h1><p class="lead">{e(c['desc'])} · {len(lst)}개</p></div></section>
+<div class="wrap"><div class="grid">{cards}</div>{ad_slot(pre)}</div>"""
+    write(f"reduce/category/{c['slug']}.html", layout(pre, f"reduce/category/{c['slug']}.html", f"줄이는 법: {c['name']} | {SITE}",
+                                                       f"줄이는 법 {c['name']}({c['desc']}) 글을 모았습니다.", main, None, "page-cat", "reduce"))
+    if lst:
+        sitemap.append((f"reduce/category/{c['slug']}.html", max(r["updated"] for r in lst)))
+
+# ---------- 줄이는 법 섹터 첫 화면 ----------
+pre = ""
+rtiles = "".join(
+    f'<a class="tile r-tile" href="reduce/category/{c["slug"]}.html"><strong>{e(c["name"])}</strong><span>{e(c["desc"])}</span>'
+    f'<em>{sum(1 for r in reduces if r["category"] == c["name"])}개</em></a>' for c in RCATS)
+rcards = "".join(rcard(r, pre) for r in reduces) or '<p class="empty">줄이는 법 첫 글을 준비하고 있습니다. 곧 올라옵니다.</p>'
+main = f"""<section class="hero home-hero reduce-hero"><div class="wrap">
+<p class="crumb"><a href="index.html">처음</a></p>
+<h1>덜 쓰고, 덜 버리기</h1>
+<p class="lead">일회용품, 포장, 음식물 쓰레기부터 옷장·책상·방 정리까지. 버리기 전에 처음부터 덜 쓰고 비우는 방법을 공식 안내를 바탕으로 정리합니다.</p>
+<form class="search big" role="search" data-pre=""><input type="search" placeholder="예: 텀블러, 음식물, 옷장 정리" aria-label="사이트 검색" autocomplete="off"><button type="submit">찾기</button><ul class="results" hidden></ul></form>
+</div></section>
+<div class="wrap">
+<section class="tiles">{rtiles}</section>
+{ad_slot(pre)}
+<section class="related"><h2>줄이는 법 글</h2><div class="grid">{rcards}</div></section>
+{ask_box(pre)}
+</div>"""
+write("reduce.html", layout(pre, "reduce.html", f"줄이는 법 | {SITE}",
+                            "일회용품, 포장, 음식물 쓰레기를 줄이는 방법과 옷장·책상·방 정리하는 법을 공식 안내를 바탕으로 정리했습니다.",
+                            main, None, "page-home page-sector", "reduce"))
+sitemap.append(("reduce.html", reduces[0]["updated"] if reduces else TODAY))
+
+# ---------- 버리는 법 섹터 첫 화면 ----------
 pre = ""
 popular = "".join(f'<a class="chip" href="items/{i["slug"]}.html">{e(i["title"])}</a>' for i in by_pop[:12])
 cat_tiles = "".join(
@@ -475,6 +685,7 @@ cat_tiles = "".join(
     f'<em>{sum(1 for i in items if i["category"] == c["name"])}개</em></a>' for c in CATS)
 fire_cards = "".join(card(i, pre) for i in items if i.get("fire"))
 main = f"""<section class="hero home-hero"><div class="wrap">
+<p class="crumb"><a href="index.html">처음</a></p>
 <h1>이건 어떻게 버리지?</h1>
 <p class="lead">물건 이름만 쓰면 버리는 방법이 바로 나옵니다. 지금 {len(items)}개 물건을 정리해 두었습니다.</p>
 <form class="search big" role="search" data-pre=""><input type="search" placeholder="예: 이불, 보조배터리, 프라이팬, ㅂㅈㅂㅌㄹ" aria-label="물건 이름 검색" autocomplete="off" autofocus><button type="submit">찾기</button><ul class="results" hidden></ul></form>
@@ -485,14 +696,46 @@ main = f"""<section class="hero home-hero"><div class="wrap">
 {ad_slot(pre)}
 <section class="related fire-sec"><h2>잘못 버리면 불나는 물건</h2><p class="lead2">배터리와 가스가 든 물건은 수거차와 선별장에서 눌리면 불이 납니다. 버리기 전에 꼭 확인하세요.</p><div class="grid">{fire_cards}</div></section>
 {ask_box(pre)}
-<section class="box"><h2>부산에 사신다면</h2><p>대형폐기물 신고처는 구·군마다 다릅니다. <a href="guides/busan-bulky.html">부산 16개 구·군 신고하는 곳</a>을 모아 두었습니다.</p></section>
+{bulky_box(pre)}
+</div>"""
+write("dispose.html", layout(pre, "dispose.html", f"버리는 법 | 물건별 분리배출·버리는 방법 | {SITE}",
+                             f"이불, 보조배터리, 프라이팬, 깨진 유리, 폐의약품까지. 물건 {len(items)}개를 어떻게 버리는지 공식 안내를 바탕으로 정리했습니다.",
+                             main, None, "page-home page-sector", "dispose"))
+sitemap.append(("dispose.html", TODAY))
+
+# ---------- 사이트 첫 화면 ----------
+pre = ""
+mixed = sorted([("items", i) for i in items] + [("reduce", r) for r in reduces],
+               key=lambda x: (-x[1]["popular"], x[1]["title"]))
+chips = "".join(f'<a class="chip" href="{k}/{x["slug"]}.html">{e(x["title"])}</a>' for k, x in mixed[:12])
+dtiles = "".join(
+    f'<a class="tile t-{c["slug"]}" href="category/{c["slug"]}.html"><strong>{e(c["name"])}</strong><span>{e(c["desc"])}</span>'
+    f'<em>{sum(1 for i in items if i["category"] == c["name"])}개</em></a>' for c in CATS)
+r_new = "".join(rcard(r, pre) for r in reduces[:6])
+r_count = f"{len(reduces)}개 글" if reduces else "첫 글 준비 중"
+main = f"""<section class="hero home-hero hub-hero"><div class="wrap">
+<h1>{e(SITE)}</h1>
+<p class="lead">{e(cfg.get("tagline", ""))}</p>
+<form class="search big" role="search" data-pre=""><input type="search" placeholder="예: 이불, 보조배터리, 택배 상자, ㅂㅈㅂㅌㄹ" aria-label="사이트 검색" autocomplete="off" autofocus><button type="submit">찾기</button><ul class="results" hidden></ul></form>
+<div class="chips"><span>많이 찾는 글</span>{chips}</div>
+</div></section>
+<div class="wrap">
+<section class="sectors">
+<a class="sector s-dispose" href="dispose.html"><strong>버리는 법</strong><span>헷갈리는 물건, 어떻게 버리는지 한 번에 찾아보세요.</span><em>물건 {len(items)}개</em></a>
+<a class="sector s-reduce" href="reduce.html"><strong>줄이는 법</strong><span>일회용품·포장·음식물 쓰레기 줄이기와 옷장·책상·방 정리.</span><em>{r_count}</em></a>
+</section>
+<section class="related"><h2><a href="dispose.html">버리는 법</a></h2><div class="tiles flat">{dtiles}</div></section>
+{f'<section class="related"><h2><a href="reduce.html">줄이는 법</a> 새 글</h2><div class="grid">{r_new}</div></section>' if r_new else ''}
+{ad_slot(pre)}
+{ask_box(pre)}
+{bulky_box(pre)}
 </div>"""
 site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, **({"url": SITE_URL + "/"} if SITE_URL else {})}
-write("index.html", layout(pre, "index.html", f"{SITE} | 물건별 분리배출·버리는 방법", cfg.get("description", ""), main, [site_ld], "page-home"))
+write("index.html", layout(pre, "index.html", f"{SITE} | 버리는 법·줄이는 법 생활 정보", cfg.get("description", ""), main, [site_ld], "page-home"))
 sitemap.insert(0, ("", TODAY))
 
 # ---------- 404, sitemap, robots ----------
-write("404.html", layout((SITE_URL + "/") if SITE_URL else "", "404.html", f"찾는 페이지가 없습니다 | {SITE}", "", '<section class="hero cat-hero"><div class="wrap"><h1>찾는 페이지가 없습니다</h1><p class="lead">위 검색창에 물건 이름을 써 보세요.</p></div></section>'))
+write("404.html", layout((SITE_URL + "/") if SITE_URL else "", "404.html", f"찾는 페이지가 없습니다 | {SITE}", "", '<section class="hero cat-hero"><div class="wrap"><h1>찾는 페이지가 없습니다</h1><p class="lead">위 검색창에 찾는 물건이나 궁금한 것을 써 보세요.</p></div></section>'))
 if SITE_URL:
     urls = "".join(f"<url><loc>{e(SITE_URL + '/' + p)}</loc><lastmod>{d}</lastmod></url>" for p, d in sitemap)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
@@ -502,4 +745,4 @@ else:
 if ADS and ADS.startswith("ca-pub-"):
     write("ads.txt", f"google.com, {ADS.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
 open(os.path.join(OUT, ".nojekyll"), "w").close()
-print(f"완료: 물건 {len(items)}개, 묻고 답하기 {len(qas)}개, 페이지 {len(sitemap)}개 -> {OUT}")
+print(f"완료: 물건 {len(items)}개, 줄이는 법 {len(reduces)}개, 묻고 답하기 {len(qas)}개, 페이지 {len(sitemap)}개 -> {OUT}")

@@ -1,0 +1,1436 @@
+# 전국 시·도 구·군별 대형폐기물 신고처
+# 바뀐 것을 알게 되면 how(신고 방법), link(주소), check를 고치면 됩니다.
+checked: '2026-12-27'
+note: '각 시·군·구 공식 누리집(또는 공식 누리집이 안내하는 신고 서비스)에서 확인했습니다. check: page=페이지를 직접 읽음, search=공식 누리집 검색 결과로 확인, none=아직 확인 못 함.'
+sidos:
+- name: 서울특별시
+  slug: seoul
+  districts:
+  - name: 종로구
+    how: 구청 누리집 온라인 신청
+    link: https://jongno.go.kr/waste/pc/web/main/main.do
+    check: search
+    source: 종로구청 대형생활폐기물 인터넷 신청
+    note: 동주민센터 방문 신고도 가능(서울시 환경분야 누리집)
+  - name: 중구
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 중구청 누리집
+    note: 수거대행업체 남부환경(주) 전화 1577-6731, 청소행정과 02-3396-5453
+  - name: 용산구
+    how: 구청 인터넷 신고센터
+    link: https://clean.yongsan.go.kr/
+    check: search
+    source: 용산구 대형생활폐기물 인터넷 신고센터
+    note: ''
+  - name: 성동구
+    how: 구청 누리집 온라인 신고
+    link: https://www.sd.go.kr/main/sub.do?key=1670
+    check: search
+    source: 성동구청 누리집
+    note: 동주민센터 전화 신고도 가능(서울시 환경분야 누리집)
+  - name: 광진구
+    how: 구 인터넷신청 누리집
+    link: https://www.smartclean-gwangjin.kr
+    check: page
+    source: 광진구청 누리집
+    note: 청소과 450-1375(지역번호 없이 표기됨)
+  - name: 동대문구
+    how: 여기로 누리집
+    link: https://www.yeogiro24.co.kr
+    check: page
+    source: 동대문구청 누리집
+    note: 구청 대형폐기물 배출신청 페이지의 신청 메뉴가 여기로로 연결됨
+  - name: 중랑구
+    how: 구청 누리집 온라인 신청
+    link: https://www.jungnang.go.kr/portal/main/contents.do?menuNo=200060
+    check: search
+    source: 중랑구청 누리집
+    note: ''
+  - name: 성북구
+    how: 스마트클린 성북 온라인
+    link: https://smartclean.sb.go.kr/online/bulky/request
+    check: page
+    source: 스마트클린 성북(성북구청)
+    note: ''
+  - name: 강북구
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 구청 누리집에 생활폐기물 인터넷신청 화면이 보이나 내용 확인 못 함
+  - name: 도봉구
+    how: 스마트클린 도봉 온라인
+    link: https://smartclean.dobong.go.kr/online/bulky/request
+    check: page
+    source: 스마트클린 도봉(도봉구청)
+    note: 동주민센터 방문 신청 가능, 배출문의 02-2091-3266
+  - name: 노원구
+    how: 스마트클린 노원 온라인
+    link: https://smartclean.nowon.kr/
+    check: page
+    source: 노원구청 누리집
+    note: 주민센터 방문 신청 가능, 자원순환과 02-2116-3806
+  - name: 은평구
+    how: 스마트클린 은평 온라인
+    link: https://smartclean.ep.go.kr/
+    check: page
+    source: 은평구청 대형폐기물 처리 온라인 시스템
+    note: 관할 동주민센터 방문 신청 가능
+  - name: 서대문구
+    how: 구청 누리집 온라인 신고
+    link: https://www.sdm.go.kr/civil/print/xpay/reg.do
+    check: page
+    source: 서대문구청 누리집
+    note: 동별 대행업체 전화 접수 가능, 청소행정과 330-1376(지역번호 없이 표기됨)
+  - name: 마포구
+    how: 스마트클린 마포 온라인
+    link: https://smartclean.mapo.go.kr/online/bulky/guide
+    check: page
+    source: 스마트클린 마포(마포구청)
+    note: ''
+  - name: 양천구
+    how: 스마트클린 양천 온라인
+    link: https://smartclean.yangcheon.go.kr/online/bulky/request
+    check: page
+    source: 스마트클린 양천(양천구청)
+    note: 청소행정과 02-2620-3420
+  - name: 강서구
+    how: 구청 누리집 온라인 신청
+    link: https://www.gangseo.seoul.kr/gs010206
+    check: search
+    source: 강서구청 누리집
+    note: 구청이 전화 접수도 운영한다고 안내
+  - name: 구로구
+    how: 구청 누리집 온라인 신고
+    link: https://www.guro.go.kr/www/contents.do?key=1660&rep=1
+    check: search
+    source: 구로구청 누리집
+    note: ''
+  - name: 금천구
+    how: 스마트클린 금천 온라인
+    link: https://smartclean.geumcheon.go.kr/online/bulky/request
+    check: page
+    source: 스마트클린 금천(금천구청)
+    note: 전화 배출 안내 02-2627-2375
+  - name: 영등포구
+    how: 스마트클린 영등포 온라인
+    link: https://smartclean.ydp.go.kr/online/bulky/request
+    check: page
+    source: 스마트클린 영등포(영등포구청)
+    note: 동주민센터 방문 신청 가능, 청소과 02-2670-3486
+  - name: 동작구
+    how: 스마트클린 동작 온라인
+    link: https://smartclean.dongjak.go.kr/online/bulky/request
+    check: page
+    source: 스마트클린 동작(동작구청)
+    note: 동별 청소대행업체 전화 신청 가능
+  - name: 관악구
+    how: 스마트클린 관악 온라인
+    link: https://smartclean.gwanak.go.kr/
+    check: page
+    source: 스마트클린 관악(관악구청)
+    note: 전화 배출신청 02-882-5677
+  - name: 서초구
+    how: 구청 누리집 온라인 신고
+    link: https://www.seocho.go.kr/site/seocho/ex/bigWaste/BigWasteUserFStart.do
+    check: page
+    source: 서초구청 누리집
+    note: 빼기 앱, 지역별 대행업체 전화 접수도 가능
+  - name: 강남구
+    how: 구 자원순환포털 온라인
+    link: https://clean.gangnam.go.kr/use/biwa/USEBIWA02030000.do
+    check: page
+    source: 강남구 자원순환 종합포털
+    note: ''
+  - name: 송파구
+    how: 스마트클린 송파 온라인
+    link: https://smartclean.songpa.go.kr/
+    check: search
+    source: 스마트클린 송파
+    note: ''
+  - name: 강동구
+    how: 구청 누리집 온라인 신청
+    link: https://www.gangdong.go.kr/web/newportal/largeWaste/apply/step1
+    check: page
+    source: 강동구청 누리집
+    note: 수거업체 천일에너지 02-472-1003, 청소행정과 02-3425-5870
+- name: 부산광역시
+  slug: busan
+  districts:
+  - name: 중구
+    how: 구청 누리집 안내 참고
+    link: https://www.bsjunggu.go.kr/index.junggu?menuCd=DOM_000000109001001003
+    check: search
+    source: 부산 중구청 누리집 (대형폐기물수거/처리)
+    note: 페이지를 열지 못해 신고 방법 세부는 미확인
+  - name: 서구
+    how: 여기로 앱·누리집
+    link: https://www.bsseogu.go.kr/index.bsseogu?menuCd=DOM_000000102004002003
+    check: page
+    source: 부산 서구청 누리집 (대형폐기물처리신고)
+    note: 여기로 누리집 www.yeogiro24.co.kr 또는 앱. 카카오톡 채널 '부산서구청대형폐기물 모두환경서구지점'도 가능. 문의 051-900-8488(모두환경서구지점), 051-240-4432(청소행정과)
+  - name: 동구
+    how: 수거전담반 전화 예약
+    link: https://www.bsdonggu.go.kr/index.donggu?menuCd=DOM_000000104005004000
+    check: page
+    source: 부산 동구청 누리집 (대형폐기물배출요령)
+    note: 초량동·수정1·2·4동 010-4537-7515, 수정5동·좌천동·범일동 010-4526-7515. 담당 환경청소위생과 051-440-4435
+  - name: 영도구
+    how: 구청 누리집 안내 참고
+    link: https://www.yeongdo.go.kr/00672/01898/00860.web
+    check: search
+    source: 영도구청 누리집 (대형폐기물 처리)
+    note: 페이지를 열지 못해 신고 방법 세부는 미확인
+  - name: 부산진구
+    how: 구청 누리집 온라인 신청
+    link: https://www.busanjin.go.kr/index.busanjin?menuCd=DOM_000000105006002005
+    check: search
+    source: 부산진구청 누리집 (대형폐기물처리 인터넷신청 및 수수료 안내)
+    note: ''
+  - name: 동래구
+    how: 대행업체 전화·누리집
+    link: https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000105009001003
+    check: page
+    source: 동래구청 누리집 (대형 폐기물 수거안내)
+    note: '처리업체 우리환경: 전화 552-1022, 524-1025, 누리집 www.uuri2.kr, 네이버 스마트스토어 Q&A 접수. 문의 051-550-4434(자원순환과)'
+  - name: 남구
+    how: 구청 누리집 온라인 신청
+    link: https://www.bsnamgu.go.kr/index.namgu?menuCd=DOM_000000125001019000
+    check: search
+    source: 부산 남구청 누리집 (대형폐기물 인터넷 배출 신청)
+    note: ''
+  - name: 북구
+    how: 구청 누리집 안내 참고
+    link: https://www.bsbukgu.go.kr/index.bsbukgu?menuCd=DOM_000000103005017000
+    check: search
+    source: 부산 북구청 누리집 (대형폐기물배출안내)
+    note: 페이지를 열지 못해 신고 방법 세부는 미확인
+  - name: 해운대구
+    how: 구청 누리집 온라인 신청
+    link: https://www.haeundae.go.kr/index.do?menuCd=DOM_000000102014007003
+    check: search
+    source: 해운대구청 누리집 (대형폐기물 배출 신청)
+    note: ''
+  - name: 사하구
+    how: 대행업체 전화·문자
+    link: https://www.saha.go.kr/portal/contents.do?mId=0405050103
+    check: page
+    source: 사하구청 누리집 (대형폐기물 처리 및 수수료)
+    note: 처리업체 맑은사하환경 ☎ 266-1170~1(전화·문자), 카카오톡 '맑은사하환경' 1:1 채팅도 가능. 문의 051-220-4452(자원순환과)
+  - name: 금정구
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 공식 누리집에서 대형폐기물 신고 안내를 찾지 못함
+  - name: 강서구
+    how: 구청 누리집 안내 참고
+    link: https://www.bsgangseo.go.kr/portal/contents.do?mid=0304010500
+    check: search
+    source: 부산 강서구청 누리집 (대형폐기물)
+    note: 페이지를 열지 못해 신고 방법 세부는 미확인
+  - name: 연제구
+    how: 여기로 앱·누리집
+    link: https://www.yeonje.go.kr/portal/contents.do?mId=0602020300
+    check: page
+    source: 연제구청 누리집 (대형폐기물배출 및 수거)
+    note: 여기로 누리집 www.yeogiro24.co.kr 또는 앱. 전화 (051)754-1512(㈜연성기업). 문의 051-665-4434(자원순환과)
+  - name: 수영구
+    how: 구청 누리집 신청
+    link: https://www.suyeong.go.kr/index.suyeong?menuCd=DOM_000000205006003000
+    check: search
+    source: 수영구청 누리집 (대형폐기물 신청하기)
+    note: ''
+  - name: 사상구
+    how: 구청 누리집 안내 참고
+    link: https://www.sasang.go.kr/index.sasang?menuCd=DOM_000000110002000000
+    check: search
+    source: 사상구청 누리집 (대형폐기물 처리)
+    note: 페이지를 열지 못해 신고 방법 세부는 미확인
+  - name: 기장군
+    how: 스마트클린기장 누리집
+    link: https://www.smartclean-gijang.kr/
+    check: page
+    source: 기장군청 누리집 (청소/재활용 > 대형폐기물)
+    note: 전화 기장군도시관리공단 051-792-4722, 4723. 문의 051-709-4435(청소자원과)
+- name: 대구광역시
+  slug: daegu
+  districts:
+  - name: 중구
+    how: 구청 대형폐기물 누리집 신고
+    link: https://www.jung.daegu.kr/waste/sub/sub0102.php
+    check: search
+    source: 대구 중구청 대형폐기물인터넷신고 누리집
+    note: ''
+  - name: 동구
+    how: 여기로 앱·누리집
+    link: https://dong.daegu.kr/portal/contents.do?mid=0405130300
+    check: page
+    source: 대구 동구청 누리집
+    note: 여기로 누리집 www.yeogiro24.co.kr. 스티커 구입 후 수거업체(유창알앤씨 053-985-3830, 053-985-3840)에 전화·문자 신고도 가능
+  - name: 서구
+    how: 서구 대형폐기물 누리집 신고
+    link: https://www.dgs.go.kr/portal/contents.do?mid=0207150000
+    check: page
+    source: 대구 서구청 누리집
+    note: 신고 누리집 www.dgswaste.kr. 빼기(bbegi.com) 모바일 신청, 수거업체 유창R&C 전화(053-555-2457, 053-555-2459), 스티커 구입도 가능
+  - name: 남구
+    how: 구청 누리집 온라인 신고
+    link: https://nam.daegu.kr/index.do?menu_id=00000835
+    check: page
+    source: 대구 남구청 누리집
+    note: 빼기 앱(www.bbegi.com), 수거업체 전화 626-2116도 가능
+  - name: 북구
+    how: 여기로 앱·누리집
+    link: http://www.buk.daegu.kr/reserve/index.do?menu_id=00002634
+    check: page
+    source: 대구 북구청 통합예약 누리집
+    note: 스티커 구입 후 수거업체 전화(954-8853~4) 신고도 가능. 배출일 3일 전까지 신고
+  - name: 수성구
+    how: 구청 누리집 온라인 신고
+    link: https://www.suseong.kr/index.do?menu_id=00030831
+    check: page
+    source: 수성구청 누리집
+    note: 여기로 앱, 스티커 구입 후 수거업체 전화(666-2744)도 가능
+  - name: 달서구
+    how: 구청 누리집 온라인 신고
+    link: https://www.dalseo.daegu.kr/index.do?menu_id=00001415&servletPath=%2Findex.do
+    check: search
+    source: 달서구청 누리집 '대형폐기물(폐가전) 처리신청' 페이지(검색 결과)
+    note: 검색 결과 주소에 jsessionid가 붙어 있음. 게시 전 확인 필요
+  - name: 달성군
+    how: 군 대형폐기물 누리집 신고
+    link: http://dalseong.storyweb.co.kr
+    check: page
+    source: 달성군청 누리집 쓰레기 종량제 페이지
+    note: 전화 신청 삼명환경 053-588-3007
+  - name: 군위군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 군청 누리집에서 대형폐기물 안내를 찾지 못함(누리집 읽기 실패)
+- name: 인천광역시
+  slug: incheon
+  districts:
+  - name: 제물포구
+    how: 빼기 앱·누리집
+    link: https://bbegi.com
+    check: page
+    source: 제물포구청 누리집
+    note: 동 행정복지센터 키오스크(동인천동·율목동·신포동)로도 신청. 청소행정팀 032-770-6480
+  - name: 영종구
+    how: 여기로 앱·지구하다 누리집
+    link: https://new.zguhada.com/
+    check: page
+    source: 영종구청 누리집
+    note: 스티커 지정판매소 구입도 가능. 수거업체 명민산업 032-433-2343
+  - name: 미추홀구
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 구청 누리집 접속 실패. 담당 자원순환과 청소행정팀(인천시 누리집 안내)
+  - name: 연수구
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 연수구청 누리집
+    note: 구 인터넷 신고(http://27.101.43.143/yeonsu/index.do), 구청·동 행정복지센터 키오스크, 전화 ㈜천일에너지 032-562-1008, 지정판매소 스티커도 가능
+  - name: 남동구
+    how: 여기로 앱·구청 누리집
+    link: https://www.namdong.go.kr/main/area/clean/dumps_sticker.jsp
+    check: page
+    source: 남동구청 누리집
+    note: 동 행정복지센터 민원창구·키오스크 방문도 가능. 청소행정과 032-453-2560
+  - name: 부평구
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 구청 누리집 자동 접근 차단. 담당 자원순환과 폐기물관리팀(인천시 누리집 안내)
+  - name: 계양구
+    how: 전화 신고 1555-0115
+    link: https://www.gyeyang.go.kr/open_content/main/part/clean/waste.jsp
+    check: page
+    source: 계양구청 누리집
+    note: 인터넷 신고 절차 안내 있음(주소 미표기). 쓰레기봉투판매소에서 스티커 구입도 가능
+  - name: 서해구
+    how: 구청 누리집 온라인 신고
+    link: https://waste.seohae.go.kr/seogu/index.do
+    check: page
+    source: 서해구청 누리집
+    note: 모바일 앱 신고도 안내. 종량제봉투 판매소 스티커 구입 가능. 수거 ㈜천일에너지 032-562-1008
+  - name: 검단구
+    how: 지구하다 앱·누리집
+    link: https://www.greenone.biz/?govId=1f175b08-f0f3-6029-b357-2bbfffe8d3eb
+    check: page
+    source: 검단구청 누리집
+    note: 종량제봉투 판매소 스티커 구입 가능. 수거 ㈜천일에너지 032-562-1008
+  - name: 강화군
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 강화군청 누리집
+    note: 관할 읍·면사무소에서 스티커 구입·신고서 작성도 가능. 빼기 고객센터 1644-9560
+  - name: 옹진군
+    how: 면사무소 전화 신고
+    link: https://www.ongjin.go.kr/open_content/main/environment/cleaning/excretion_large.jsp
+    check: page
+    source: 옹진군청 누리집
+    note: 거주지 면사무소에 전화로 품목·장소 신고. 환경위생과 청소행정팀 032-899-2625
+- name: 광주광역시
+  slug: gwangju
+  districts:
+  - name: 동구
+    how: 구청 누리집 대형폐기물 안내
+    link: https://www.donggu.kr/menu.es?mid=a10408010500
+    check: search
+    source: 광주 동구청 누리집
+    note: 페이지를 읽지 못해 신고 방법 세부는 미확인
+  - name: 서구
+    how: 구청 누리집 신고 안내
+    link: https://www.seogu.gwangju.kr/menu.es?mid=a10308010200
+    check: search
+    source: 광주 서구청 누리집 '대형폐기물 신고' 메뉴
+    note: 페이지를 읽지 못해 신고 방법 세부는 미확인
+  - name: 남구
+    how: 여기로 앱·누리집
+    link: https://namgu.gwangju.kr/menu.es?mid=a10501030300
+    check: search
+    source: 광주 남구청 누리집 '여기로 - 대형폐기물 간편 배출은 여기로' 페이지
+    note: 검색 결과 제목 기준, 페이지는 읽지 못함
+  - name: 북구
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 구청 누리집에서 대형폐기물 신고 페이지를 찾지 못함
+  - name: 광산구
+    how: 구청 누리집 대형폐기물 안내
+    link: https://www.gwangsan.go.kr/contentsView.do?pageId=www404
+    check: search
+    source: 광산구청 누리집
+    note: 페이지를 읽지 못해 신고 방법 세부는 미확인
+- name: 대전광역시
+  slug: daejeon
+  districts:
+  - name: 동구
+    how: 구청 누리집 온라인 신고
+    link: https://www.donggu.go.kr/dg/kor/60/wasteApply
+    check: page
+    source: 대전 동구청 누리집
+    note: 관할 행정복지센터 방문 신고도 가능. 환경과 042-251-4564
+  - name: 중구
+    how: 구청 누리집 온라인 신고
+    link: https://www.djjunggu.go.kr/clean/html/sub03/03.html
+    check: page
+    source: 대전 중구청 대형폐기물온라인신청
+    note: 동 행정복지센터 방문 신고도 가능. 환경과 042-606-7290
+  - name: 서구
+    how: 구청 누리집 온라인 신고
+    link: https://www.seogu.go.kr/waste/main.do
+    check: page
+    source: 대전 서구청 누리집
+    note: 여기로 앱, 동 행정복지센터 방문 신고도 가능. 자원순환과 042-288-3584
+  - name: 유성구
+    how: 구청 누리집 온라인 신고
+    link: https://www.yuseong.go.kr/clean/html/sub03/0301.html
+    check: page
+    source: 유성구 대형폐기물배출신고시스템
+    note: 빼기 앱·누리집, 동 행정복지센터 방문도 가능. 대표 042-611-2114
+  - name: 대덕구
+    how: 구청 누리집 온라인 신고
+    link: https://www.daedeok.go.kr/was/WAS.do
+    check: page
+    source: 대덕구청 누리집
+    note: 대표 042-608-6114
+- name: 울산광역시
+  slug: ulsan
+  districts:
+  - name: 중구
+    how: 바로처리 누리집
+    link: https://barohandling.com
+    check: page
+    source: 울산 중구청 누리집 (대형폐기물 배출)
+    note: '관할 대행업체 전화 접수도 가능(평일 09:00~17:00): (주)동천이앤피 296-4877(학성·반구1·2·복산동), 금창환경 268-7050(성안·중앙·우정동), (주)라온산업 246-9989(태화·다운동), 화신건설(주) 282-0008(병영1·2·약사동). 문의 052-290-3762(환경미화과)'
+  - name: 남구
+    how: 바로처리 누리집
+    link: https://barohandling.com/
+    check: page
+    source: 울산 남구청 누리집 (대형폐기물 수거신청)
+    note: '동별 수거업체 전화 접수도 가능(평일 09:00~17:00): 태화산업 052-269-6512, 일진환경 052-274-2824, 삼정개발 052-257-5878, 삼화실업 052-227-5360. 문의 052-226-5772(환경자원과)'
+  - name: 동구
+    how: 여기로 앱·누리집
+    link: https://yeogiro24.co.kr
+    check: page
+    source: 울산 동구청 누리집 (생활쓰레기 > 대형쓰레기)
+    note: 문의 052-209-3612(자원순환과)
+  - name: 북구
+    how: 바로처리 누리집
+    link: https://barohandling.com/
+    check: page
+    source: 울산 북구청 누리집 (환경/위생 > 대형폐기물)
+    note: '동별 수거업체 전화도 가능: 대화산업 052-289-3903(농소1·2동), 동천환경 052-296-4878(농소3동), 춘산환경 052-287-8686(강동·효문·송정동), 현대개발 052-288-3643(양정·염포동). 문의 052-241-7804(자원순환과)'
+  - name: 울주군
+    how: 빼기 누리집·앱
+    link: https://bbegi.com/
+    check: page
+    source: 울주군청 누리집 (대형폐기물)
+    note: 읍·면 행정복지센터 방문 신고(스티커 구입)도 가능. 문의 052-204-2174(자원위생과)
+- name: 세종특별자치시
+  slug: sejong
+  districts:
+  - name: 세종특별자치시
+    how: 시청 누리집 온라인 신고
+    link: https://www.sejong.go.kr/life/sub01_05.do
+    check: search
+    source: '세종시청 누리집 (검색 결과: 대형폐기물 인터넷 배출신고)'
+    note: ''
+- name: 경기도
+  slug: gyeonggi
+  districts:
+  - name: 수원시
+    how: 시청 누리집 온라인 신고
+    link: https://www.suwon.go.kr/sw-www/deptHome/dep_env/env_03/env_03_11/env_03_06_02.jsp
+    check: page
+    source: 수원특례시 누리집
+    note: 빼기 앱 신고, 판매소 스티커 구입도 가능
+  - name: 성남시
+    how: 인터넷 신고·빼기 앱
+    link: http://waste.isdc.co.kr
+    check: page
+    source: 성남시청 누리집
+    note: 모바일 웹 http://m.waste.isdc.co.kr. 해당 청소대행업체 전화 신고도 안내
+  - name: 의정부시
+    how: 의정부도시공사 누리집
+    link: https://www.uiuc.or.kr/businessInfo/environmentPage/bigtrash/list.do
+    check: page
+    source: 의정부시청 누리집
+    note: 자원순환과 청소행정팀 031-828-2823
+  - name: 안양시
+    how: 시청 누리집 온라인 신청
+    link: https://anyang.go.kr/main/wsteExhstReqstWebForm.do?key=807
+    check: page
+    source: 안양시청 누리집
+    note: 수거는 화~금. 안양시 콜센터 031-8045-7000
+  - name: 부천시
+    how: 시 대형폐기물 누리집
+    link: https://clean.bucheon.go.kr
+    check: page
+    source: 부천시청 누리집
+    note: 행정복지센터 방문 신고도 가능. 부천 365콜센터 032-320-3000
+  - name: 광명시
+    how: 지구하다 앱·누리집
+    link: https://gwangmyeong-gyeonggi.hwm.zguhada.com/
+    check: page
+    source: 광명시청 누리집
+    note: 폐기물지원센터 1866-0201
+  - name: 평택시
+    how: 시청 누리집 온라인 신청
+    link: https://www.pyeongtaek.go.kr/waste/privacy.do?mId=0300000000
+    check: page
+    source: 평택시청 누리집
+    note: 자원순환과 031-8024-3715
+  - name: 동두천시
+    how: 시청 누리집·빼기 앱
+    link: https://www.ddc.go.kr/ddc/contents.do?key=1875
+    check: page
+    source: 동두천시청 누리집
+    note: 종량제 판매소에서 신고필증 구입도 가능. 청소행정팀 031-860-2251
+  - name: 안산시
+    how: 시 대형폐기물 누리집
+    link: https://www.ansan.go.kr/waste/pc/web/main/main.do
+    check: page
+    source: 안산시청 누리집
+    note: 수거 월·목. 폐기물 문의 1666-1234
+  - name: 고양시
+    how: 인터넷신고센터·빼기 앱
+    link: https://clean.gys.or.kr/
+    check: page
+    source: 고양특례시 누리집
+    note: 동 단위 대행구역별 수거업체가 다름(시 누리집에 업체 전화 목록)
+  - name: 과천시
+    how: 우동플러스 누리집
+    link: https://udongplus.co.kr/
+    check: page
+    source: 과천시청 누리집
+    note: 신고확인증 판매소(편의점 등) 구입도 가능. 자원위생과 02-3677-2416
+  - name: 구리시
+    how: 시 환경관리사업소 누리집
+    link: https://www.guri.go.kr/environment/contents.do?key=1383
+    check: search
+    source: 구리시 환경관리사업소 누리집(검색 결과)
+    note: 누리집 자동 접근 차단으로 세부 방법은 확인 못 함
+  - name: 남양주시
+    how: 통합관리센터 누리집 신고
+    link: https://smartclean.nyj.go.kr/online/bulky/request
+    check: page
+    source: 남양주 대형폐기물 통합관리센터
+    note: 콜센터 1588-4077
+  - name: 오산시
+    how: 시청 누리집 온라인 신고
+    link: https://www.osan.go.kr/waste/contents.do?mId=0100000000
+    check: page
+    source: 오산시청 누리집
+    note: 환경과 031-8036-6444
+  - name: 시흥시
+    how: 스마트클린 시흥 누리집
+    link: https://smartclean.siheung.go.kr/online/bulky/request
+    check: page
+    source: 스마트클린 시흥(시흥시)
+    note: 관할 동 행정복지센터 신고도 안내. 자원순환과 031-310-2254
+  - name: 군포시
+    how: 시청 누리집 온라인 신청
+    link: https://www.gunpo.go.kr/waste/index.do
+    check: page
+    source: 군포시청 누리집
+    note: 종량제봉투 판매소 스티커 구입도 가능. 자원순환과 031-390-0353
+  - name: 의왕시
+    how: 시청 누리집 온라인 신청
+    link: https://www.uiwang.go.kr/UWKORENV0321P
+    check: page
+    source: 의왕시청 누리집
+    note: 일요일 배출 불가. 청소행정팀 031-345-2847
+  - name: 하남시
+    how: 시 청소 누리집 신고
+    link: https://www.hanam.go.kr/clean/
+    check: page
+    source: 하남시청 누리집
+    note: 친환경사업소 자원순환과 031-790-6251
+  - name: 용인시
+    how: 시청 누리집 배출신청
+    link: https://www.yongin.go.kr/home/www/www12/www12_08/www12_03/www12_03_02/www12_03_02_01.jsp
+    check: search
+    source: 용인특례시 누리집(검색 결과)
+    note: 페이지 직접 확인 못 함
+  - name: 파주시
+    how: 빼기·그린원 누리집
+    link: https://www.paju.go.kr/user/largeWaste/BD_selectLargeWasteList.do
+    check: page
+    source: 파주시청 누리집
+    note: 빼기(bbegi.com) 또는 그린원(greenone.biz)으로 신청
+  - name: 이천시
+    how: 시청 누리집 온라인 신청
+    link: https://www.icheon.go.kr/depart/waste/agree.do?mid=0505000000
+    check: page
+    source: 이천시청 누리집
+    note: 시청·읍면동 행정복지센터 방문도 가능. 자원순환과 031-644-2598
+  - name: 안성시
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 안성시청 누리집
+    note: 빼기 고객센터 1644-9560
+  - name: 김포시
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 김포시청 누리집
+    note: 메뉴의 '온라인 배출신고 하기'는 gatda.com 연결. 지정판매소 스티커도 가능. 자원순환과 031-980-2765
+  - name: 화성시
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 화성특례시 누리집
+    note: 자원순환과 031-5189-6818
+  - name: 광주시
+    how: 여기로 앱·누리집
+    link: https://www.yeogiro24.co.kr
+    check: page
+    source: 광주시청 누리집
+    note: 시청 누리집 신청은 2025.9.12부터 잠정 중단. 지정판매소 스티커도 가능. 콜센터 031-760-2000
+  - name: 양주시
+    how: 빼기 앱·시청 누리집
+    link: https://www.yangju.go.kr/www/contents.do?key=693
+    check: page
+    source: 양주시청 누리집
+    note: 청소행정과 031-8082-6903
+  - name: 포천시
+    how: 시 대형폐기물 누리집
+    link: https://waste.pocheon.go.kr/bcOrder/bcOrder.jsp
+    check: page
+    source: 포천시 대형생활폐기물관리 누리집
+    note: 대표전화 031-538-2465
+  - name: 여주시
+    how: 시 대형폐기물 누리집
+    link: https://www.yeoju.go.kr/waste/index.do
+    check: search
+    source: 여주시 대형폐기물 누리집(검색 결과)
+    note: 페이지 직접 확인 못 함
+  - name: 연천군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 군청 누리집 자동 접근 차단, 검색으로도 확인 못 함
+  - name: 가평군
+    how: 군 대형폐기물 누리집
+    link: https://clean.gp.go.kr
+    check: page
+    source: 가평군 대형폐기물 누리집
+    note: 자원순환과 031-580-2551
+  - name: 양평군
+    how: 군 대형폐기물 누리집
+    link: https://www.yp21.go.kr/waste/index.do
+    check: search
+    source: 양평군 대형폐기물 누리집(검색 결과)
+    note: 페이지 직접 확인 못 함
+- name: 강원특별자치도
+  slug: gangwon
+  districts:
+  - name: 춘천시
+    how: 시 배출신고시스템 온라인
+    link: https://clean.chuncheon.go.kr/wste/wsteReqstApply.do?n=612
+    check: page
+    source: 춘천시 대형폐기물 배출신고시스템
+    note: 읍면동 행정복지센터 방문 신청도 가능. 문의 033-250-3359
+  - name: 원주시
+    how: 시청 누리집 온라인 예약
+    link: https://www.wonju.go.kr/bigclean/
+    check: page
+    source: 원주시청 누리집 (대형폐기물 관리)
+    note: ''
+  - name: 강릉시
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 강릉시청 누리집 (대형폐기물)
+    note: 읍면동 주민센터 방문 신청도 가능. 자원순환과 033-640-4526
+  - name: 동해시
+    how: 시청 누리집 온라인 신고
+    link: https://dh.go.kr/www/contents.do?key=793
+    check: search
+    source: 동해시청 누리집 (대형폐기물, 검색 결과)
+    note: ''
+  - name: 태백시
+    how: 시 누리집 온라인 신청
+    link: http://waste.taebaek.go.kr:8080/
+    check: search
+    source: 태백시 대형생활폐기물 신청 (검색 결과)
+    note: ''
+  - name: 속초시
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 삼척시
+    how: 시청 누리집 온라인 신고
+    link: https://www.samcheok.go.kr/bigclean/pc/web/info/info.do
+    check: search
+    source: 삼척시 대형생활폐기물 (검색 결과)
+    note: ''
+  - name: 홍천군
+    how: 군청 누리집 온라인 신고
+    link: https://hongcheon.go.kr/bigclean/bigWeb/main/viewMain.do
+    check: page
+    source: 홍천군청 누리집 (대형폐기물 배출요령)
+    note: '업체 전화 신청: 1구역 청경기업 033-434-6494, 2구역 대성환경 033-432-6494, 직영 면지역은 행정복지센터. 청소행정팀 033-430-2631'
+  - name: 횡성군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 영월군
+    how: 군청 누리집 온라인 신청
+    link: https://www.yw.go.kr/bigclean/
+    check: search
+    source: 영월군청 대형생활폐기물 신청 (검색 결과)
+    note: ''
+  - name: 평창군
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 평창군청 누리집 (대형폐기물 온라인 배출신고)
+    note: ''
+  - name: 정선군
+    how: 읍·면사무소 신고
+    link: https://jeongseon.go.kr/portal/partinfo/environment_forest
+    check: page
+    source: 정선군청 누리집 (쓰레기분리배출 안내)
+    note: 신고 후 수수료 스티커 구입·부착. 환경과 033-560-2339
+  - name: 철원군
+    how: 수거업체 전화 신고
+    link: https://www.cwg.go.kr/www/contents.do?key=1590
+    check: page
+    source: 철원군청 누리집 (대형폐기물 처리요령)
+    note: 신환경 033-452-6661
+  - name: 화천군
+    how: 군청 누리집 온라인 신고
+    link: https://www.ihc.go.kr/bigWeb
+    check: page
+    source: 화천군청 누리집 (생활폐기물 배출안내)
+    note: 읍·면사무소에서 신고필증 구입도 가능
+  - name: 양구군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 인제군
+    how: 군청 누리집 온라인 신청
+    link: https://www.inje.go.kr/bigclean
+    check: page
+    source: 인제군 대형생활폐기물 신청
+    note: 수거문의 033-460-2063
+  - name: 고성군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 양양군
+    how: 군청 누리집 온라인 신고
+    link: https://www.yangyang.go.kr/bigclean/bigWeb/main/viewMain.do
+    check: page
+    source: 양양군청 누리집 (폐기물배출요령)
+    note: 읍·면사무소 수수료 납부 후 스티커 발부도 가능. 자원순환 033-670-2186
+- name: 충청북도
+  slug: chungbuk
+  districts:
+  - name: 청주시
+    how: 시 대형폐기물 관리 시스템
+    link: https://clean.cheongju.go.kr/b/b/selectInfoList.do
+    check: page
+    source: 청주시 대형폐기물 관리 시스템
+    note: '''배출신청'' 메뉴에서 신청'
+  - name: 충주시
+    how: 시청 누리집 온라인 신고
+    link: https://www.chungju.go.kr/bigclean
+    check: search
+    source: 충주시청 누리집 (대형폐기물 메뉴, 검색 결과)
+    note: 자원순환과 043-850-6911
+  - name: 제천시
+    how: 수거 담당 전화 신고
+    link: https://www.jecheon.go.kr/www/contents.do?key=5610
+    check: page
+    source: 제천시청 누리집 (대형폐기물 신고)
+    note: 중앙교차로 위쪽 043-641-6445, 아래쪽 043-641-6444. 자원순환과 043-641-6435
+  - name: 보은군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 옥천군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 군청 '쓰레기배출요령' 페이지는 있으나 읽지 못함
+  - name: 영동군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 군청 '생활/대형 폐기물 배출요령' 페이지는 있으나 읽지 못함
+  - name: 증평군
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 증평군청 누리집 (대형폐기물 배출 안내)
+    note: 수거업체 제일환경 043-836-2165 전화 신청도 가능. 자원순환팀 043-835-3642
+  - name: 진천군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 군청 환경정보 '대형폐기물' 페이지는 있으나 읽지 못함
+  - name: 괴산군
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 괴산군청 누리집 (대형폐기물 간편신고)
+    note: 읍·면사무소 신고 후 수수료 납부 배출도 안내
+  - name: 음성군
+    how: 여기로 앱·누리집
+    link: https://www.yeogiro24.co.kr/web/index.html
+    check: page
+    source: 음성군청 누리집 (대형폐기물 간편배출)
+    note: 청소위생과 043-871-3822
+  - name: 단양군
+    how: 판매소 스티커 구입
+    link: https://danyang.go.kr/dy21/856
+    check: page
+    source: 단양군청 누리집 (쓰레기배출요령)
+    note: 읍·면사무소에 미리 알리면 빠른 수거. 환경과 043-420-2684
+- name: 충청남도
+  slug: chungnam
+  districts:
+  - name: 천안시
+    how: 시 안내 누리집 온라인 신고
+    link: http://cheonan.storyweb.co.kr/apply.php
+    check: page
+    source: 천안시청 누리집 (대형폐기물 처리신청)
+    note: 여기로 앱도 안내. 청소행정과 041-521-5421, 전화상담실 1422-36
+  - name: 공주시
+    how: 시청 누리집 온라인 신고
+    link: https://gongju.go.kr/clean/html/sub03/03.html
+    check: page
+    source: 공주시 대형폐기물온라인신청
+    note: 종량제봉투 판매점에서 납부필증 구입도 가능. 컨택센터 1899-0088
+  - name: 보령시
+    how: 여기로 누리집·앱
+    link: https://www.yeogiro24.co.kr/web/index.html
+    check: page
+    source: 보령시청 누리집 (쓰레기 배출요령)
+    note: 시청이 '대형폐기물 온라인 간편배출 서비스'로 연결. 청소환경팀 041-930-3692
+  - name: 아산시
+    how: 스마트클린 아산 온라인
+    link: https://smartclean.asan.go.kr/online/bulky/request
+    check: page
+    source: 스마트클린 아산 (아산시 공식)
+    note: 전화 신고는 관할 수거 대행업체(가상계좌 결제)
+  - name: 서산시
+    how: 시청 누리집 온라인 신고
+    link: https://www.seosan.go.kr/waste/index.do
+    check: search
+    source: 서산시 대형폐기물인터넷배출신고 (검색 결과)
+    note: ''
+  - name: 논산시
+    how: 시청 누리집 온라인 신고
+    link: https://www.nonsan.go.kr/clean/html/sub03/03.html
+    check: page
+    source: 논산시 대형폐기물배출시스템
+    note: 시청 방문 신고도 가능. 문의 041-746-5535
+  - name: 계룡시
+    how: 시청 누리집 온라인 신고
+    link: https://gyeryong.go.kr/clean/html/sub02/0204.html
+    check: search
+    source: 계룡시 대형폐기물 배출신청 시스템 (검색 결과)
+    note: 링크는 배출신청 시스템 안의 처리비용 페이지
+  - name: 당진시
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 당진시청 누리집 (생활/대형폐기물배출안내)
+    note: 인터넷 배출신고(gatda.com), 가구류는 수거업체 가곡환경 354-1929 전화 신청도 안내. 청소정책팀 041-350-4315
+  - name: 금산군
+    how: 군청 누리집 온라인 신고
+    link: https://www.geumsan.go.kr/clean/html/sub01/0101.html
+    check: search
+    source: 금산군 대형폐기물온라인신청 (검색 결과)
+    note: ''
+  - name: 부여군
+    how: 군청 누리집 온라인 신고
+    link: https://www.buyeo.go.kr/clean/
+    check: search
+    source: 부여군 대형폐기물온라인신청 (검색 결과)
+    note: ''
+  - name: 서천군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 청양군
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 청양군청 누리집 (쓰레기배출안내)
+    note: 주소지 읍·면사무소 방문 신청도 가능. 환경과 041-940-2254
+  - name: 홍성군
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 홍성군청 누리집 (모바일·인터넷 배출 신고)
+    note: 청소행정팀 041-630-1350
+  - name: 예산군
+    how: 군청 누리집 온라인 신고
+    link: https://www.yesan.go.kr/clean/
+    check: page
+    source: 예산군 대형폐기물온라인신청
+    note: 관할 읍·면행정복지센터 방문 신청도 가능
+  - name: 태안군
+    how: 납부필증(스티커) 구입
+    link: https://www.taean.go.kr/life/sub04_15_02.do
+    check: page
+    source: 태안군청 누리집 (대형폐기물 배출안내)
+    note: 링크는 납부필증 판매처 안내. 온라인 신고 안내는 확인 못 함. 대표 041-670-2114
+- name: 전북특별자치도
+  slug: jeonbuk
+  districts:
+  - name: 전주시
+    how: 온라인 신고·빼기 앱
+    link: http://jjwaste.co.kr/
+    check: page
+    source: 전주시청 누리집 대형폐기물처리
+    note: 빼기(https://bbegi.com/) 예약도 안내. 문의 완산구청 청소위생과 063-220-5305, 덕진구청 청소위생과 063-270-6374
+  - name: 군산시
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 군산시청 누리집 대형폐기물 배출신고
+    note: 종량제봉투 판매소에서 스티커 구입도 가능(배출 시 수거업체 연락). 문의 자원순환과 청소행정계 063-454-3456
+  - name: 익산시
+    how: 시청 누리집 대형폐기물 안내
+    link: https://m.iksan.go.kr/index.iksan?menuCd=DOM_000002015002005000
+    check: search
+    source: 익산시청 누리집
+    note: 페이지를 읽지 못해 신고 방법 세부는 미확인
+  - name: 정읍시
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 자원순환과 대형폐기물 민원 담당 063-539-8145(부서 페이지 기준)
+  - name: 남원시
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 김제시
+    how: 읍면동 행정복지센터 방문
+    link: https://www.gimje.go.kr/index.gimje?menuCd=DOM_000000106002004000
+    check: page
+    source: 김제시청 누리집 대형 폐기물배출안내
+    note: 신고 후 수수료 내고 스티커 부착. 문의 자원순환과 063-540-3543
+  - name: 완주군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 진안군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 군청 누리집 '대형폐기물 수수료' 페이지는 있으나 읽지 못함
+  - name: 무주군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 장수군
+    how: 읍면 주민센터 스티커 구입
+    link: https://www.jangsu.go.kr/index.jangsu?menuCd=DOM_000000106009001000
+    check: page
+    source: 장수군청 누리집 쓰레기종량제
+    note: 문의 환경과 063-350-2537
+  - name: 임실군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 순창군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 고창군
+    how: 읍면 방문·빼기 앱
+    link: https://www.gochang.go.kr/index.gochang?menuCd=DOM_000000104004001005
+    check: page
+    source: 고창군청 누리집 대형폐기물
+    note: 읍면 행정복지센터 신고 또는 빼기 앱·웹 신고. 문의 환경에너지과 063-560-2917
+  - name: 부안군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+- name: 전라남도
+  slug: jeonnam
+  districts:
+  - name: 목포시
+    how: 빼기 앱·누리집
+    link: https://gatda.com/app-client
+    check: page
+    source: 목포시청 누리집 대형폐기물 배출신고안내
+    note: 문의 자원순환과 청소행정팀 061-270-8502
+  - name: 여수시
+    how: 빼기 앱·누리집
+    link: https://bbegi.com
+    check: page
+    source: 여수시청 누리집 여수소식(2024-08-23)
+    note: 추가 비용을 내면 도로변까지 옮겨 주는 '내려드림' 서비스 있음
+  - name: 순천시
+    how: 시청 누리집 인터넷 신고
+    link: https://www.suncheon.go.kr/waste/m/process.html
+    check: page
+    source: 순천시청 누리집 대형폐기물 배출방법
+    note: 읍면동사무소에서 스티커(신고필증) 발급도 가능. 문의 청소자원과 061-749-6218
+  - name: 나주시
+    how: 빼기 앱·누리집
+    link: https://naju.go.kr/waste
+    check: search
+    source: 나주시청 누리집
+    note: 검색 결과 제목 기준(페이지 읽기 실패). 시청 누리집 '대형폐기물인터넷배출신고' 메뉴도 있음
+  - name: 광양시
+    how: 시 대형폐기물 인터넷신고센터
+    link: https://bwaste.gwangyang.go.kr/
+    check: page
+    source: 광양시청 누리집 보도자료(2025-11-06)
+    note: MY광양 앱 신고, 읍면동사무소 스티커 발급도 가능
+  - name: 담양군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 곡성군
+    how: 군청 누리집 대형폐기물 안내
+    link: https://www.gokseong.go.kr/kr/subPage.do?menuNo=103004002001
+    check: search
+    source: 곡성군청 누리집 '대형폐기물처리'
+    note: 페이지를 읽지 못해 신고 방법 세부는 미확인
+  - name: 구례군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 군청 누리집 '쓰레기배출' 안내 페이지는 있으나 읽지 못함
+  - name: 고흥군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 보성군
+    how: 군청 누리집 배출 안내
+    link: https://www.boseong.go.kr/www/open_data/environment/large
+    check: search
+    source: 보성군청 누리집 '대형폐기물배출'
+    note: 페이지를 읽지 못해 신고 방법 세부는 미확인
+  - name: 화순군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 장흥군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 강진군
+    how: 군청 누리집 배출 안내
+    link: https://www.gangjin.go.kr/www/part/environment/waste
+    check: search
+    source: 강진군청 누리집 '대형생활폐기물배출'
+    note: 페이지를 읽지 못해 신고 방법 세부는 미확인
+  - name: 해남군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 영암군
+    how: 군청 누리집 온라인 신고
+    link: https://www.yeongam.go.kr/home/ok/convenience/trash/request/yeongam.go
+    check: page
+    source: 영암군청 누리집 대형폐기물배출신청 안내
+    note: 읍면 행정복지센터 방문 신고도 가능. 문의 환경기후과 061-470-2337
+  - name: 무안군
+    how: 군청 누리집 배출신고
+    link: https://www.muan.go.kr/www/information/environment_facilities/recycling/trash/report
+    check: search
+    source: 무안군청 누리집 '대형폐기물배출신고 > 배출신고'
+    note: 페이지를 읽지 못해 신고 방법 세부는 미확인
+  - name: 함평군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 영광군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 장성군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 완도군
+    how: 읍면동사무소 방문
+    link: https://www.wando.go.kr/wando/sub.cs?m=548
+    check: page
+    source: 완도군청 누리집 쓰레기종량제 안내
+    note: 스티커를 받아 붙인 뒤 배출. 문의 환경수질관리과 061-550-5511
+  - name: 진도군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 신안군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 군청 '쓰레기분리수거안내' 페이지에 대형폐기물 신고 안내 없음
+- name: 경상북도
+  slug: gyeongbuk
+  districts:
+  - name: 포항시
+    how: 시 대형폐기물 누리집 신고
+    link: https://www.pohang.go.kr/phrecycle/wstAply/write.do?mid=0201000000
+    check: page
+    source: 포항시 대형폐기물 배출 누리집(신청안내)
+    note: 스티커 구입 후 전화 신고 054-270-4841~4846, 270-8282. 별도 주소 waste.pohang.go.kr 도 검색됨
+  - name: 경주시
+    how: 시 대형폐기물 온라인신고센터
+    link: https://www.gyeongju.go.kr/waste/
+    check: page
+    source: 경주시 대형폐기물 온라인신고센터
+    note: 수거 문의는 배출지 관할 읍·면사무소, 동주민센터
+  - name: 김천시
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 안동시
+    how: 시 대형폐기물 신고시스템
+    link: https://www.andong.go.kr/waste/ncoe/index.do
+    check: page
+    source: 안동시청 누리집 대형폐기물배출요령
+    note: 봉투 판매소에서 스티커 구입 후 배출도 가능. 읍·면은 행정복지센터 문의
+  - name: 구미시
+    how: 빼기 앱·누리집
+    link: https://bbegi.com/
+    check: page
+    source: 구미시 생활/환경 누리집 배출 안내
+    note: 스티커 부착 배출. 자원순환과 054-480-5202
+  - name: 영주시
+    how: 시 대형폐기물 누리집 신고
+    link: https://www.yeongju.go.kr/bigclean/mo/web/info/info.do
+    check: page
+    source: 영주시 대형생활폐기물 누리집
+    note: 폐기물 문의 054-639-6775
+  - name: 영천시
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 상주시
+    how: 시 대형폐기물 누리집 신고
+    link: https://www.sangju.go.kr/bigclean/bigWeb/main/viewMain.do
+    check: page
+    source: 상주시 대형생활폐기물 신청 누리집
+    note: 수거 문의 054-537-7366
+  - name: 문경시
+    how: 판매소 스티커 구입 배출
+    link: https://www.gbmg.go.kr/portal/contents.do?mId=0606040103
+    check: page
+    source: 문경시청 누리집 가전/대형폐기물
+    note: 온라인 신고 안내 없음. 환경보호과 054-550-8462
+  - name: 경산시
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 의성군
+    how: 빼기 앱·누리집
+    link: https://www.usc.go.kr/ko/page.do?mnu_uid=565
+    check: page
+    source: 의성군청 누리집 폐기물
+    note: 빼기 누리집 www.bbegi.com. 읍·면사무소 방문 신고도 가능. 환경축산과 054-830-6571
+  - name: 청송군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 영양군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 영덕군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 군청 누리집이 자동 접속을 막아 읽지 못함
+  - name: 청도군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 고령군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 성주군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 칠곡군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+  - name: 예천군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 군청 누리집 읽기 실패
+  - name: 봉화군
+    how: 군 대형폐기물 누리집 신고
+    link: https://www.bonghwa.go.kr/departPortal/bigwaste/main.do
+    check: search
+    source: 봉화군청 대형생활폐기물 신청 누리집(검색 결과)
+    note: ''
+  - name: 울진군
+    how: 읍면사무소·판매소 스티커 구입
+    link: https://www.uljin.go.kr//index.uljin?cpath=&menuCd=DOM_000000106003001001
+    check: page
+    source: 울진군청 누리집 생활쓰레기 배출요령
+    note: 온라인 간편 배출시스템으로도 스티커 구입 가능(주소 안내 없음). 환경위생과 054-789-6132
+  - name: 울릉군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''
+- name: 경상남도
+  slug: gyeongnam
+  districts:
+  - name: 창원시
+    how: 시청 누리집 인터넷 신고
+    link: https://www.changwon.go.kr/cwportal/depart/11065/11085/13119.web
+    check: page
+    source: 창원시청 누리집 (대형폐기물신고)
+    note: 빼기 앱·누리집, 지역별 대행업체 전화 신고도 가능. 문의 1899-1111(민원콜센터)
+  - name: 진주시
+    how: 시청 통합예약 온라인 신고
+    link: https://www.jinju.go.kr/yeyak/08874/08900/09551.web
+    check: page
+    source: 진주시 통합예약시스템 (대형폐기물 배출신고안내)
+    note: 읍면사무소·동 행정복지센터에서도 문의 가능. 문의 055-749-8705(자원순환과)
+  - name: 통영시
+    how: 시청 누리집 안내 참고
+    link: https://www.tongyeong.go.kr/00973/01112/05313.web
+    check: search
+    source: 통영시청 누리집 (대형폐기물 배출신고)
+    note: 페이지를 열지 못해 신고 방법 세부는 미확인
+  - name: 사천시
+    how: 여기로 앱·누리집
+    link: https://www.yeogiro24.co.kr/web/index.html
+    check: page
+    source: 사천시청 누리집 (가전제품, 가구등 대형폐기물 처리는?)
+    note: 읍면동사무소에서 스티커 구입 후 배출도 가능. 수거·환불 문의 055-831-5610(환경사업소)
+  - name: 김해시
+    how: 시청 누리집 안내 참고
+    link: https://www.gimhae.go.kr/01544/02643/01740.web
+    check: search
+    source: 김해시청 누리집 (대형폐기물)
+    note: 같은 메뉴에 '인터넷신청안내' 페이지(https://www.gimhae.go.kr/01742.web)가 검색됨. 페이지를 열지 못해 세부 미확인
+  - name: 밀양시
+    how: 시청 누리집 안내 참고
+    link: https://www.miryang.go.kr/web/index.do?mnNo=50201030000
+    check: search
+    source: 밀양시청 누리집 (생활쓰레기-대형폐기물처리)
+    note: 페이지를 열지 못해 신고 방법 세부는 미확인
+  - name: 거제시
+    how: 시청 누리집 배출신청
+    link: https://www.geoje.go.kr/index.geoje?menuCd=DOM_000008906020006000
+    check: search
+    source: 거제시청 누리집 (대형생활폐기물 배출신청)
+    note: 시 보도자료에 '대형생활폐기물 인터넷 배출 신고 시스템 구축 운영'이 있음. 페이지를 열지 못해 세부 미확인
+  - name: 양산시
+    how: 빼기 앱·누리집
+    link: https://gatda.com/
+    check: page
+    source: 양산시청 누리집 (대형폐기물)
+    note: 전화 접수 ㈜창영리사이클링 055-386-3861
+  - name: 의령군
+    how: 군 온라인 배출신고 시스템
+    link: https://www.uiryeong.go.kr/waste/main.web
+    check: search
+    source: 의령군 대형폐기물 배출신고 온라인시스템
+    note: 페이지를 열지 못해 세부는 미확인
+  - name: 함안군
+    how: 군청 누리집 안내 참고
+    link: https://www.haman.go.kr/01651/01658/01720.web
+    check: search
+    source: 함안군청 누리집 (배출신고 안내)
+    note: 페이지를 열지 못해 신고 방법 세부는 미확인
+  - name: 창녕군
+    how: 군청 누리집 인터넷 신고
+    link: https://www.cng.go.kr/01583/01635/01638.web
+    check: search
+    source: 창녕군청 누리집 (대형폐기물 인터넷신고 > 배출신고안내)
+    note: ''
+  - name: 고성군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 공식 누리집에서 대형폐기물 신고 페이지를 확인하지 못함
+  - name: 남해군
+    how: 군 인터넷 신고 시스템
+    link: https://www.namhae.go.kr/depart/Index.do?c=DE0702010000
+    check: page
+    source: 남해군청 누리집 (쓰레기배출)
+    note: 안내 페이지가 '대형폐기물 인터넷 신고 시스템'을 안내하나 신고 주소는 확인 못 함. 문의 055-860-3261(환경과 자원순환팀)
+  - name: 하동군
+    how: 군 대형폐기물 누리집 신청
+    link: https://www.hadong.go.kr/waste/04219/04160.web
+    check: search
+    source: 하동군 대형폐기물 누리집 (배출신청)
+    note: 페이지를 열지 못해 세부는 미확인
+  - name: 산청군
+    how: 군청 누리집 안내 참고
+    link: https://www.sancheong.go.kr/www/contents.do?key=299
+    check: search
+    source: 산청군청 누리집 (대형폐기물 배출요령)
+    note: 페이지를 열지 못해 신고 방법 세부는 미확인
+  - name: 함양군
+    how: 군 대형폐기물 누리집
+    link: https://www.hygn.go.kr/waste.web
+    check: search
+    source: 함양군 대형폐기물 누리집
+    note: 페이지를 열지 못해 세부는 미확인
+  - name: 거창군
+    how: 군청 누리집 배출신고
+    link: https://www.geochang.go.kr/00608/00748/00776.web
+    check: search
+    source: 거창군청 누리집 (대형폐기물배출 > 배출신고안내)
+    note: 페이지를 열지 못해 세부는 미확인
+  - name: 합천군
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: 공식 누리집에서 대형폐기물 신고 페이지를 확인하지 못함
+- name: 제주특별자치도
+  slug: jeju
+  districts:
+  - name: 제주시
+    how: 시청 누리집 신청 안내
+    link: http://echo.jejusi.go.kr/garbage/big/pay.do
+    check: search
+    source: 제주시청 누리집 '대형폐기물 신청안내'
+    note: 페이지를 읽지 못해 신고 방법 세부는 미확인
+  - name: 서귀포시
+    how: ''
+    link: ''
+    check: none
+    source: ''
+    note: ''

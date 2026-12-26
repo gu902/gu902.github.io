@@ -13,6 +13,9 @@
     return { ...d, keys: names.map(norm), chos: names.map(n => norm(cho(n))) };
   });
 
+  // 검색 결과 주소: 버리는 법은 items/, 줄이는 법은 reduce/
+  const href = d => /^(items|reduce)\/[a-z0-9-]+\.html$/.test(d.u || '') ? d.u : `items/${encodeURIComponent(d.s)}.html`;
+
   function find(q) {
     const n = norm(q);
     if (!n) return [];
@@ -43,8 +46,8 @@
       on = hits.length ? 0 : -1;
       if (!q) { list.hidden = true; list.innerHTML = ''; return; }
       list.innerHTML = hits.length
-        ? hits.map((d, i) => `<li><a href="${pre}items/${encodeURIComponent(d.s)}.html" class="${i === on ? 'on' : ''}"><span>${esc(d.t)}</span><small>${esc((d.m || []).join(' · '))}</small></a></li>`).join('')
-        : `<li><span class="none">"${esc(q)}"은(는) 아직 사전에 없어요. 비슷한 이름으로 찾아보거나, <a class="ask" href="${pre}qa.html">묻고 답하기</a>에 질문을 남겨 주세요.</span></li>`;
+        ? hits.map((d, i) => `<li><a href="${pre}${href(d)}" class="${i === on ? 'on' : ''}"><span>${esc(d.t)}</span><small>${esc([d.k, ...(d.m || [])].filter(Boolean).join(' · '))}</small></a></li>`).join('')
+        : `<li><span class="none">"${esc(q)}"은(는) 아직 없어요. 비슷한 이름으로 찾아보거나, <a class="ask" href="${pre}qa.html">묻고 답하기</a>에 질문을 남겨 주세요.</span></li>`;
       list.hidden = false;
     };
     const mark = () => list.querySelectorAll('a').forEach((a, i) => a.classList.toggle('on', i === on));
@@ -59,7 +62,7 @@
     form.addEventListener('submit', ev => {
       ev.preventDefault();
       render();
-      if (hits[on >= 0 ? on : 0]) location.href = `${pre}items/${encodeURIComponent(hits[on >= 0 ? on : 0].s)}.html`;
+      if (hits[on >= 0 ? on : 0]) location.href = pre + href(hits[on >= 0 ? on : 0]);
     });
     document.addEventListener('click', ev => { if (!form.contains(ev.target)) list.hidden = true; });
   }
@@ -68,5 +71,32 @@
   for (const t of document.querySelectorAll('table.stack')) {
     const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent);
     t.querySelectorAll('tbody tr').forEach(tr => [...tr.cells].forEach((td, i) => { td.dataset.l = heads[i] || ''; }));
+  }
+}
+
+// 우리 동네 대형폐기물 신고하는 곳: 시·도 → 시·군·구 고르기
+{
+  const DATA = window.BULKY_DATA || [];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safe = u => /^https?:\/\/[^\s"'<>]+$/.test(u || '') ? u : '';
+  for (const box of document.querySelectorAll('.bulky-pick')) {
+    const pre = box.dataset.pre || '';
+    const sido = box.querySelector('.b-sido'), gu = box.querySelector('.b-gu');
+    const out = box.parentElement.querySelector('.bulky-out');
+    const page = s => s === 'busan' ? `${pre}guides/busan-bulky.html` : `${pre}guides/bulky/${encodeURIComponent(s)}.html`;
+    sido.addEventListener('change', () => {
+      const sd = DATA.find(x => x.s === sido.value);
+      gu.innerHTML = '<option value="">시·군·구 고르기</option>' + (sd ? sd.d.map((d, i) => `<option value="${i}">${esc(d.n)}</option>`).join('') : '');
+      gu.disabled = !sd; out.innerHTML = '';
+    });
+    gu.addEventListener('change', () => {
+      const sd = DATA.find(x => x.s === sido.value);
+      const d = sd && sd.d[+gu.value];
+      if (!d || gu.value === '') { out.innerHTML = ''; return; }
+      const link = safe(d.l);
+      out.innerHTML = d.o
+        ? `<div class="bulky-res"><strong>${esc(sd.n)} ${esc(d.n)}</strong><span>${esc(d.h)}</span>${link ? `<a class="btn" href="${esc(link)}" rel="noopener" target="_blank">신고하러 가기</a>` : ''}<a class="small" href="${page(sd.s)}">${esc(sd.n)} 전체 목록</a></div>`
+        : `<div class="bulky-res"><strong>${esc(sd.n)} ${esc(d.n)}</strong><span>아직 확인 중입니다. ${esc(d.n)} 누리집에서 "대형폐기물"을 찾거나 읍·면·동 행정복지센터에 물어보세요.</span><a class="small" href="${page(sd.s)}">${esc(sd.n)} 전체 목록</a></div>`;
+    });
   }
 }
