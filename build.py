@@ -713,12 +713,29 @@ dtiles = "".join(
     f'<em>{sum(1 for i in items if i["category"] == c["name"])}개</em></a>' for c in CATS)
 r_new = "".join(rcard(r, pre) for r in reduces[:6])
 r_count = f"{len(reduces)}개 글" if reduces else "첫 글 준비 중"
-main = f"""<section class="hero home-hero hub-hero"><div class="wrap">
+HERO = cfg.get("hero") or {}
+_hs = str(HERO.get("style") or "none").strip()
+_hi = str(HERO.get("image") or "").strip()
+if _hi and not (re.fullmatch(r"assets/[A-Za-z0-9._/-]+\.(svg|png|jpe?g|webp)", _hi) or re.fullmatch(r"https://images\.unsplash\.com/[A-Za-z0-9._/?=&%-]+", _hi)):
+    print(f"경고: 첫 화면 배경 주소를 건너뜀: {_hi}")
+    _hi = ""
+hero_cls, hero_style, hero_art, hero_credit = "", "", "", ""
+if _hs == "illustration" and _hi:
+    hero_cls = " hero-ill"
+    hero_art = f'<img class="hero-art" src="{e(_hi)}" alt="" width="1200" height="640" decoding="async">'
+elif _hs == "photo" and _hi:
+    hero_cls = " hero-photo"
+    hero_style = f' style="--hero-img:url(\'{e(_hi)}\')"'
+_cn, _cu = str(HERO.get("credit") or "").strip(), str(HERO.get("credit_url") or "").strip()
+if hero_cls and _cn:
+    hero_credit = (f'<p class="hero-credit"><a href="{e(_cu)}" rel="noopener" target="_blank">{e(_cn)}</a></p>'
+                   if re.fullmatch(r"https://[^\s\"'<>]+", _cu) else f'<p class="hero-credit">{e(_cn)}</p>')
+main = f"""<section class="hero home-hero hub-hero{hero_cls}"{hero_style}>{hero_art}<div class="wrap">
 <h1>{e(SITE)}</h1>
 <p class="lead">{e(cfg.get("tagline", ""))}</p>
 <form class="search big" role="search" data-pre=""><input type="search" placeholder="예: 이불, 보조배터리, 택배 상자, ㅂㅈㅂㅌㄹ" aria-label="사이트 검색" autocomplete="off" autofocus><button type="submit">찾기</button><ul class="results" hidden></ul></form>
 <div class="chips"><span>많이 찾는 글</span>{chips}</div>
-</div></section>
+</div>{hero_credit}</section>
 <div class="wrap">
 <section class="sectors">
 <a class="sector s-dispose" href="dispose.html"><strong>버리는 법</strong><span>헷갈리는 물건, 어떻게 버리는지 한 번에 찾아보세요.</span><em>물건 {len(items)}개</em></a>

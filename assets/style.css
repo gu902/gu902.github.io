@@ -154,3 +154,25 @@ th{font-size:14px;color:var(--soft)}
 .bulky-res{display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:light-dark(#fff8e1,#2a2614);border-radius:12px;padding:14px 16px;margin:4px 0 8px}
 .bulky-res strong{font-size:18px}
 tr.b-none td{color:var(--soft)}
+/* 첫 화면 배경: 그림(hero-ill) 또는 사진(hero-photo). config.yml 의 hero 로 고릅니다 */
+.hub-hero{position:relative;overflow:hidden}
+.hub-hero .wrap{position:relative;z-index:1}
+.hero-credit{position:absolute;right:12px;bottom:8px;margin:0;font-size:12px;z-index:1;opacity:.85}
+.hero-credit a{color:inherit}
+.hero-ill{background:#fff4e6;color:#14213a}
+.hero-ill .lead{color:#4a5770}
+.hero-ill .chips span{color:#5d6a80}
+.hero-ill .chip{background:#ffffff;border-color:#f1cfa8;color:#14213a}
+.hero-ill .chip:hover{background:var(--acc);border-color:var(--acc)}
+.hero-ill .search input{box-shadow:0 2px 10px rgba(120,80,30,.12)}
+.hero-ill .hero-art{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:62%;object-fit:cover;object-position:right bottom;z-index:0}
+.hero-ill h1,.hero-ill .lead,.hero-ill form,.hero-ill .chips{max-width:560px}
+.hero-ill .hero-credit{color:#5d6a80}
+.hero-photo{background:linear-gradient(90deg,rgba(12,26,46,.82),rgba(12,26,46,.45)),var(--hero-img) center/cover no-repeat var(--band)}
+@media(max-width:900px){
+ .hero-ill .hero-art{position:static;display:block;width:100%;max-width:none;height:auto;max-height:220px;object-fit:cover;object-position:center bottom;order:2}
+ .hero-ill{display:flex;flex-direction:column;padding-bottom:0}
+ .hero-ill h1,.hero-ill .lead,.hero-ill form,.hero-ill .chips{max-width:none}
+ .hero-ill .wrap{padding-bottom:18px}
+ .hero-ill .hero-credit{position:static;padding:4px 12px;text-align:right}
+}

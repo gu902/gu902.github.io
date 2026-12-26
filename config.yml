@@ -30,3 +30,11 @@ reduce_categories:
   - {slug: reuse, name: 다시 쓰기·나누기, desc: 고쳐 쓰기·중고 거래·나눔}
   - {slug: home, name: 살림 줄이기, desc: 안 쓰는 물건 정리·덜 사기}
   - {slug: tidy, name: 정리, desc: 옷장·책상·방을 비우고 정리하기}
+# 첫 화면 배경. style: illustration(그림) / photo(사진) / none(없음)
+# image: 그림은 assets/파일이름, 사진은 https://images.unsplash.com/... 주소
+# credit: 사진 출처 (예: Photo by 이름 on Unsplash), credit_url: 사진 페이지 주소
+hero:
+  style: photo
+  image: "https://images.unsplash.com/photo-1742367539759-6e4fc2e39209?fm=jpg&q=70&w=1800&auto=format&fit=crop"
+  credit: "Photo by Home Makers Interior on Unsplash"
+  credit_url: "https://unsplash.com/photos/modern-and-bright-living-space-with-minimalist-design-Hu_6KP4m9xA"
